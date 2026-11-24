@@ -2,6 +2,13 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-11-25 · No-dash rule as a pre-commit check
+
+- [x] Owner's request: "Turn the no-dash rule into a pre-commit check." Checker `X:\_claude\tools\check-no-dashes.py` (private tools repo), hook `.git/hooks/pre-commit` in this clone (not pushed, like `.git/info/exclude`). It reads each staged `.html`, `.css` and `.js` as staged and blocks em dashes, en dashes and their HTML entities (`&mdash;`, `&ndash;`, `&#8212;`, `&#8211;`, `&#x2014;`, `&#x2013;`). Hyphens are untouched.
+- [x] Baseline: every tracked `.html`, `.css` and `.js` at `3ab3fb3` holds 0 dashes, so the hook blocks nothing that exists today. The 24 dash lines in this journal and 1 in `CLAUDE.md` are outside its scope (`.md`).
+- [x] Seen failing, in a throwaway `git worktree` of `3ab3fb3` (removed after; `main` never moved): an em dash in `index.html` was blocked (exit 1, HEAD unchanged); the same file fixed on disk but not re-added was still blocked (it checks the staged copy); `&ndash;` in `styles.css` was blocked; an em dash in a `.md` passed (outside the rule); a clean `index.html` edit committed. `--selftest`: 6 bad strings caught, 5 good strings passed (including `calc(100% - 2rem)` and a spaced hyphen).
+- [ ] Gap, by design: the CV HTML is excluded from git, so the hook never sees it. Grep it by hand or run the checker on it, as before.
+
 ## 2026-11-10 · Case 01 video taken down
 
 - [x] Owner's request: "The video and audio quality of that is very low. Let's remove it for now until i get a new video ready." The video lived on Google Drive and only `index.html` linked to it (checked with `git grep` for the file id and "walkthrough").
