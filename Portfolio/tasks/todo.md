@@ -2,12 +2,25 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-11-28 · "AI Implementor" added to the CV
+
+- [x] Owner's decision, after asking whether "AI Engineer" or "AI Implementor" fits better: AI Implementor. The work on record is putting AI into business systems (AI voice agents in GoHighLevel, a Claude Code setup of skills, sub-agents and routines, the Cloudflare Worker sync), not building LLM applications in code, so "AI Engineer" would claim more than the CV can back.
+- [x] `CV/Eugene_Libalib_CV.html`: the header subtitle now reads "AI IMPLEMENTOR | LEAD AUTOMATION ENGINEER & MARKETING SPECIALIST", and the summary opens "I'm an AI Implementor and Lead Automation Engineer & Marketing Specialist who architects...". The ARISECRM job entry keeps the official title, Lead Automation Engineer & Marketing Specialist (2026-Present), unchanged.
+- [x] Re-exported with `export-pdf.ps1`: exit 0, `PASS: every expected web font is embedded.` 1 page (pypdf); both new lines extract as clean text. The top of page 1 was rendered and checked by eye: the subtitle fits on one line. `assets/Eugene_Libalib_CV.pdf` copied; both files SHA256 `14576c327355e22d958e869cdf897ebc0f5543711cc4b5357a4beb1f69c472e8`. `check-no-dashes.py` PASS on the CV HTML.
+- [ ] Not committed or pushed yet. Owner's call.
+- [ ] The site itself (`index.html` hero, page title, meta and OG tags) does not say "AI Implementor" yet. Owner's call whether it should.
+
+## 2026-11-26 · CV tracking corrected in CLAUDE.md
+
+- [x] Found while working on the CV: `CLAUDE.md` and the 2026-11-25 entry below said the CV HTML is excluded from git. `git ls-files CV/` lists `CV/Eugene_Libalib_CV.html` and `CV/Eugene_Libalib_CV.pdf`, so both are tracked and public. `CLAUDE.md` now says so; the entry below is struck through and corrected.
+- [x] The public CV is unchanged: `CV/Eugene_Libalib_CV.pdf` and `assets/Eugene_Libalib_CV.pdf` both SHA256 `7e911785760465f072f4821a489d787465765de50ab5148e10a27abcb221e3ff`, the 2026-10-12 export.
+
 ## 2026-11-25 · No-dash rule as a pre-commit check
 
 - [x] Owner's request: "Turn the no-dash rule into a pre-commit check." Checker `X:\_claude\tools\check-no-dashes.py` (private tools repo), hook `.git/hooks/pre-commit` in this clone (not pushed, like `.git/info/exclude`). It reads each staged `.html`, `.css` and `.js` as staged and blocks em dashes, en dashes and their HTML entities (`&mdash;`, `&ndash;`, `&#8212;`, `&#8211;`, `&#x2014;`, `&#x2013;`). Hyphens are untouched.
 - [x] Baseline: every tracked `.html`, `.css` and `.js` at `3ab3fb3` holds 0 dashes, so the hook blocks nothing that exists today. The 24 dash lines in this journal and 1 in `CLAUDE.md` are outside its scope (`.md`).
 - [x] Seen failing, in a throwaway `git worktree` of `3ab3fb3` (removed after; `main` never moved): an em dash in `index.html` was blocked (exit 1, HEAD unchanged); the same file fixed on disk but not re-added was still blocked (it checks the staged copy); `&ndash;` in `styles.css` was blocked; an em dash in a `.md` passed (outside the rule); a clean `index.html` edit committed. `--selftest`: 6 bad strings caught, 5 good strings passed (including `calc(100% - 2rem)` and a spaced hyphen).
-- [ ] Gap, by design: the CV HTML is excluded from git, so the hook never sees it. Grep it by hand or run the checker on it, as before.
+- [x] ~~Gap, by design: the CV HTML is excluded from git, so the hook never sees it. Grep it by hand or run the checker on it, as before.~~ Corrected 2026-11-26: `git ls-files CV/` lists `CV/Eugene_Libalib_CV.html` and its PDF; only the application answers and the tailored cover letters are excluded. The hook does check the CV HTML when it is staged.
 
 ## 2026-11-10 · Case 01 video taken down
 
