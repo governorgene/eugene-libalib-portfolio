@@ -7,15 +7,15 @@ document.getElementById('year').textContent = new Date().getFullYear();
 document.addEventListener('touchstart', () => {}, { passive: true });
 
 // ===== Hero role rotator =====
-// Each role carries its own article ("an AI Integrator"), swapped while the word is hidden.
+// Each role carries its own article ("an AI Implementor"), swapped while the word is hidden.
 // It runs through the roles once and stops back on the first, so a screen reader hears each
 // role once instead of a new one every 2.2 s for as long as the page is open.
 (function initRoleRotator() {
   const roles = [
+    ['an', 'AI Implementor'],
     ['a', 'GoHighLevel Specialist'],
     ['a', 'Marketing Automation Architect'],
     ['a', 'Web Developer'],
-    ['an', 'AI Integrator'],
     ['a', 'Network Operations Engineer'],
   ];
   const el = document.querySelector('.role-rotator__word');
