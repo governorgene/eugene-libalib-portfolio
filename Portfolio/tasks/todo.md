@@ -2,6 +2,11 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-12-05 · playwright-cli pin moved to 0.1.25
+
+- [x] `playwright-cli` updated globally from 0.1.22 to 0.1.25 (Playwright 1.66.0-alpha-2026-11-18), after reading the 0.1.23 to 0.1.25 release notes. WebKit 2395 (Safari 27.2) and ffmpeg 1013 installed into `X:\Tools\ms-playwright`. Proof: the pre-delivery gate selftest passed 88/88 in Chrome and 88/88 in WebKit; the CV went through `export-pdf.ps1` to a scratch file with `PASS: every expected web font is embedded.`, 1 A4 page, clean text (the committed CV PDF was not touched); the `CLAUDE.md` width check on `index.html` at 375px gave `scrollW` 375 = `vw` 375 and 0 console errors; `close` left no session and no Chrome process.
+- [x] `CLAUDE.md` now says "pinned at 0.1.25 since 2026-12-05". Commit `769542e` (no-dash hook PASS), pushed at the owner's "Yes, push it". Pages build `built` at `769542ee10857ffef48e1e34bd9331f9bbb828bb`, equal to `git rev-parse HEAD`; live page 200; the live `CLAUDE.md` carries the new line. No site file changed.
+
 ## 2026-11-28 · "AI Implementor" added to the CV
 
 - [x] Owner's decision, after asking whether "AI Engineer" or "AI Implementor" fits better: AI Implementor. The work on record is putting AI into business systems (AI voice agents in GoHighLevel, a Claude Code setup of skills, sub-agents and routines, the Cloudflare Worker sync), not building LLM applications in code, so "AI Engineer" would claim more than the CV can back.
