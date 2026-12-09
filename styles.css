@@ -682,8 +682,15 @@ body.menu-open { overflow: hidden; }
   display: grid;
   gap: 1rem;
 }
+/* Six cards: 3 over 3 on wide screens, 2 per row on tablets, 1 on phones, so no card is left alone on a row. */
 .grid--expertise {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .grid--expertise { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .grid--expertise { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .grid--work {
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
