@@ -2,6 +2,14 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-12-10 · New Home heading, ElevenLabs, and the Contact answers
+
+- [x] Owner's request: remove "Hi, I'm Eugene." from Home ("it's cringe"). The name and photo already sit in the rail, so the heading now says what he does, in the plain style of the other pages' headings: "Automation that keeps leads moving." Two lines at 1440 and 375px, caret intact.
+- [x] Owner's request: "also add elevenlabs on my tools". ElevenLabs is now a tag on the Services Social media & content card, and Contact FAQ 02 ("Which tools do you work in?") is up to date: React and AI Studio, plus "For social media and video: Canva, CapCut, Photoshop and ElevenLabs." FAQ 01 ("What do you build?") had the same gap the intros had, so it now names AI Studio and the social media work too.
+- [x] CV: "Microsoft 365 Suite" is now "Microsoft 365 & ElevenLabs". Adding ElevenLabs to the Photoshop, Canva and CapCut line wrapped it onto a second line (no room on the page), while this one fits on one line (167px of a 219px column) and leaves the page height unchanged. Export 1 page, font gate PASS, ElevenLabs in the extracted text; `assets/Eugene_Libalib_CV.pdf` copied, SHA256 `2940dfce67394ec4f2f747ffe23a5178a39c2672c21e58e569e1c08e4727863f` on both.
+- [x] Gate: Home, Services and Contact WARN only, Impeccable's eyebrow notes already there (Home also its nested-card note); light copies PASS; Contact PASS after the FAQ 01 change. Read Home's 1440 and 375px top slices. Pressed: FAQ 02 opens at 375 and 1440px with ElevenLabs in it, no sideways scroll.
+- [ ] Owner's call: push `main` (a deploy).
+
 ## 2026-12-10 · Social media and AI Studio in the Home intro
 
 - [x] Owner's request: "Yes, update both", after a screenshot of Home. The intro under "Hi, I'm Eugene." now ends "I also design social media carousels and static posts and edit short-form video." (the CV's wording). The Arise Ops paragraph now says "websites in hand-written HTML, React sites in AI Studio".
