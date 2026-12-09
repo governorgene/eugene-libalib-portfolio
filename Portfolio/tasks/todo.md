@@ -2,6 +2,12 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-12-10 · Social media content in the Services intro
+
+- [x] Owner's request: "Yes, add it", after the screenshot showed the Services intro still listing only the automation and web work. The intro now reads "GoHighLevel builds, marketing automation, websites, AI voice agents and social media content, plus the integrations that tie them together." The three Services meta descriptions add "social media content" the same way.
+- [x] Gate on `services.html`: WARN only, Impeccable's two eyebrow notes (`kicker-above-heading`, `hero-eyebrow-chip`), the same as before; every other check PASS at 320, 375, 768, 1024 and 1440px. Light copy PASS. Looked at the top slice at 1440 and 375px: the intro wraps to 2 lines on desktop and 4 on a phone, with nothing clipped.
+- [ ] Owner's call: push `main` (a deploy).
+
 ## 2026-12-10 · Social media, content and AI Studio on the CV
 
 - [x] Owner's request: "Yes, update the CV", so it matches the site. Skills: "Social Media & Video Editing" added, "Adobe Photoshop" is now "Photoshop, Canva & CapCut", and "Technical Hardware Troubleshooting" is now "Hardware Troubleshooting", which fits on one line and makes room for the new item without a taller grid. The Arise Ops entry says "custom HTML websites, React sites in AI Studio". The summary adds that he designs social media carousels and static posts and edits short-form video for Reels and TikTok; to pay for that line, the Zero entry's last sentence is shorter ("I kept up with new parts and releases to recommend cost-effective, future-ready builds.").
