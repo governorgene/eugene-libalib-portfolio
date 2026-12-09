@@ -7,7 +7,7 @@
 - [x] Owner's request: "Yes, update both", after a screenshot of Home. The intro under "Hi, I'm Eugene." now ends "I also design social media carousels and static posts and edit short-form video." (the CV's wording). The Arise Ops paragraph now says "websites in hand-written HTML, React sites in AI Studio".
 - [x] Found in the slices: the longer paragraph moved "front-end" to a line end, where it split at its hyphen at 1440px. It now sits in a `.nw` span like "hands-on"; measured as one box at 320, 375, 768, 1024 and 1440px, no sideways scroll.
 - [x] Gate on `index.html`: WARN only, Impeccable's three notes already there (`kicker-above-heading`, `nested-cards`, `hero-eyebrow-chip`); light copy PASS; after the "front-end" fix, PASS. Read 4 of 4 dark slices and the light 1440px top slice.
-- [ ] Owner's call: push `main` (a deploy).
+- [x] ~~Owner's call: push `main` (a deploy).~~ Resolved 2026-12-10: pushed at the owner's "Yes, push it" (`adb5151..9065e87`). Pages build `built` at `9065e8712b8ba515af4f0fa418d8582d862bee4f`. Live Home HTTP 200 with the new intro sentence, "React sites in AI Studio" and the whole "front-end"; gate on the live page PASS.
 
 ## 2026-12-10 · Social media content in the Services intro
 
