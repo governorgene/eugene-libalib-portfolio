@@ -78,7 +78,7 @@ const store = {
 (function initRoleFilter() {
   const buttons = document.querySelectorAll('.filter');
   const roles = document.querySelectorAll('.role');
-  const status = document.querySelector('.filter-status');
+  const status = document.querySelector('.filter-status [role="status"]');
   if (!buttons.length || !roles.length) return;
 
   buttons.forEach((btn) => {

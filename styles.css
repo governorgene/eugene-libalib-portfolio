@@ -338,16 +338,44 @@ html:not(.js) .motion-toggle { display: none !important; }
   max-width: 760px;
   margin-bottom: 2rem;
 }
-/* A soft pool of the page colour behind the heading, so a passing streak never runs through the
-   words. It fades out at its edges, so it reads as darker sky rather than a box. */
-.page__head::before {
+/* A pool of the page colour behind every block of text that sits on the open sky, so a streak
+   never runs through the words, not even in the still frame a visitor with reduced motion keeps.
+   Solid behind the text box and feathered over the margin around it, so it reads as darker sky
+   rather than a box. Until 2026-12-10 it was an oval behind the page heading only: the oval left
+   the corners of a long intro bare, and a frozen streak behind the last word of the Home intro
+   measured 2.64:1 on the live site. */
+.section__head,
+.subhead,
+.fine-print,
+.filter-status,
+.page-foot { position: relative; isolation: isolate; }
+.page__head::before,
+.section__head::before,
+.subhead::before,
+.fine-print::before,
+.filter-status::before,
+.page-foot::before {
+  --fx: 6rem;
+  --fy: 1.75rem;
   content: "";
   position: absolute;
-  inset: -2.5rem -4rem;
+  inset: calc(var(--fy) * -1) calc(var(--fx) * -1);
   z-index: -1;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 92%, transparent) 55%, transparent);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  /* Eased ramps: a straight ramp read as an edge where the haze band crosses it. */
+  --ramp-x: linear-gradient(to right, transparent, rgb(0 0 0 / 0.12) calc(var(--fx) * 0.3),
+    rgb(0 0 0 / 0.5) calc(var(--fx) * 0.6), #000 var(--fx), #000 calc(100% - var(--fx)),
+    rgb(0 0 0 / 0.5) calc(100% - var(--fx) * 0.6), rgb(0 0 0 / 0.12) calc(100% - var(--fx) * 0.3), transparent);
+  --ramp-y: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.12) calc(var(--fy) * 0.3),
+    rgb(0 0 0 / 0.5) calc(var(--fy) * 0.6), #000 var(--fy), #000 calc(100% - var(--fy)),
+    rgb(0 0 0 / 0.5) calc(100% - var(--fy) * 0.6), rgb(0 0 0 / 0.12) calc(100% - var(--fy) * 0.3), transparent);
+  -webkit-mask-image: var(--ramp-x), var(--ramp-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--ramp-x), var(--ramp-y);
+  mask-composite: intersect;
   pointer-events: none;
 }
+.page__head::before { --fx: 10rem; --fy: 2.5rem; }
 .eyebrow {
   margin-bottom: 0.75rem;
   font-family: var(--font-mono);
@@ -729,10 +757,10 @@ a.fact:active { transform: scale(0.98); }
 .package--care .package__list { margin-bottom: 0.25rem; }
 
 /* Add-ons: a name and a price per row, the price right-aligned. */
-.subhead { margin-top: 2rem; font-size: 1.1rem; font-weight: 700; }
-.subhead__note { margin-top: 0.4rem; max-width: 70ch; color: var(--text-muted); }
-.subhead + .price-list,
-.subhead__note + .price-list { margin-top: 1rem; }
+.subhead { margin-top: 2rem; max-width: 70ch; }
+.subhead__title { font-size: 1.1rem; font-weight: 700; }
+.subhead__note { margin-top: 0.4rem; color: var(--text-muted); }
+.subhead + .price-list { margin-top: 1rem; }
 .price-list { list-style: none; margin: 0; padding: 0.25rem clamp(1rem, 3vw, 1.5rem); }
 .price-list li {
   display: flex;
