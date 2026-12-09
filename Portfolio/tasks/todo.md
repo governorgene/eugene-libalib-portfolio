@@ -2,6 +2,13 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-12-10 · Social media and AI Studio in the Home intro
+
+- [x] Owner's request: "Yes, update both", after a screenshot of Home. The intro under "Hi, I'm Eugene." now ends "I also design social media carousels and static posts and edit short-form video." (the CV's wording). The Arise Ops paragraph now says "websites in hand-written HTML, React sites in AI Studio".
+- [x] Found in the slices: the longer paragraph moved "front-end" to a line end, where it split at its hyphen at 1440px. It now sits in a `.nw` span like "hands-on"; measured as one box at 320, 375, 768, 1024 and 1440px, no sideways scroll.
+- [x] Gate on `index.html`: WARN only, Impeccable's three notes already there (`kicker-above-heading`, `nested-cards`, `hero-eyebrow-chip`); light copy PASS; after the "front-end" fix, PASS. Read 4 of 4 dark slices and the light 1440px top slice.
+- [ ] Owner's call: push `main` (a deploy).
+
 ## 2026-12-10 · Social media content in the Services intro
 
 - [x] Owner's request: "Yes, add it", after the screenshot showed the Services intro still listing only the automation and web work. The intro now reads "GoHighLevel builds, marketing automation, websites, AI voice agents and social media content, plus the integrations that tie them together." The three Services meta descriptions add "social media content" the same way.
