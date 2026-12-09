@@ -2,6 +2,12 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-12-10 · Social media, content and AI Studio on the CV
+
+- [x] Owner's request: "Yes, update the CV", so it matches the site. Skills: "Social Media & Video Editing" added, "Adobe Photoshop" is now "Photoshop, Canva & CapCut", and "Technical Hardware Troubleshooting" is now "Hardware Troubleshooting", which fits on one line and makes room for the new item without a taller grid. The Arise Ops entry says "custom HTML websites, React sites in AI Studio". The summary adds that he designs social media carousels and static posts and edits short-form video for Reels and TikTok; to pay for that line, the Zero entry's last sentence is shorter ("I kept up with new parts and releases to recommend cost-effective, future-ready builds.").
+- [x] Fit, measured before export at 794x1123: page 1122.5px both before and after, content bottom 1110.4px before and 1110.5px after, each skills column 70px (4 single-line items each), Arise Ops entry still 5 lines. Export through `export-pdf.ps1`: 1 page, font gate PASS (Anton, Poppins). Text extracted with pypdf reads as clean sentences and holds every new phrase. Looked at the page render. `assets/Eugene_Libalib_CV.pdf` copied; SHA256 `C5D48AD150AB05949F9A6D5590A34359195E28A375E7738B0523147326B707E4` on both.
+- [ ] Owner's call: push `main` (a deploy); the site's Download CV buttons serve the old PDF until then.
+
 ## 2026-12-10 · Social media, content and AI Studio on the site
 
 - [x] Owner's request: social media management, carousel editing, static posts, video editing, React and AI Studio were not visible on the site. React already showed on Home and Services; AI Studio only inside the Experience role. Checked against his work folders outside this repo: carousels, static posts, short-form video edits and per-platform captions are real recent work, in Canva and Photoshop; CapCut is listed at the owner's word ("include CapCut too"). Listed as skills only, with no client names.
