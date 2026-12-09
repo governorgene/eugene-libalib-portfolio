@@ -6,7 +6,8 @@
 
 - [x] Owner's request: "Yes, add it", after the screenshot showed the Services intro still listing only the automation and web work. The intro now reads "GoHighLevel builds, marketing automation, websites, AI voice agents and social media content, plus the integrations that tie them together." The three Services meta descriptions add "social media content" the same way.
 - [x] Gate on `services.html`: WARN only, Impeccable's two eyebrow notes (`kicker-above-heading`, `hero-eyebrow-chip`), the same as before; every other check PASS at 320, 375, 768, 1024 and 1440px. Light copy PASS. Looked at the top slice at 1440 and 375px: the intro wraps to 2 lines on desktop and 4 on a phone, with nothing clipped.
-- [ ] Owner's call: push `main` (a deploy).
+- [x] ~~Owner's call: push `main` (a deploy).~~ Resolved 2026-12-10: pushed at the owner's "Yes, push it" (`0135e99..42325ca`). Pages build `built` at `42325caba13b00fa4ee414d27976eba2d6810a44`. Live Services HTTP 200 with the new intro and all three descriptions; gate on the live page PASS.
+- [ ] Owner's call: a social media package or price, if he wants one. The page now names social media content but prices only automation and websites; the $15 hourly rate covers it until then. Needs from Gene: what the package includes and what it costs.
 
 ## 2026-12-10 · Social media, content and AI Studio on the CV
 
