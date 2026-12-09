@@ -25,7 +25,7 @@ The site is plain HTML, CSS and vanilla JS. There is no package.json and no fram
 
 `ECL.psd`, `ECL - Cover Letter.pdf`, the two Kaseya certificate PNGs and `cv_preview_page1.png` sit at the root. They are tracked but not linked from the site, so anyone with the URL can still download them.
 
-The `redesign/control-room` branch (local and on origin) holds an unmerged redesign. It is older than the case studies and the softened voice-agent wording on `main`, so it has to take both in before it ships.
+The five-page rail redesign was merged from `redesign/rail` into `main` on 2026-12-10; edit the pages on `main` now. The older `redesign/control-room` branch (local and on origin) is superseded by it and is never to be merged.
 
 ## Content rules for the site and CV
 

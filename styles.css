@@ -389,7 +389,7 @@ html:not(.js) .motion-toggle { display: none !important; }
   font-weight: 750;
   letter-spacing: -0.02em;
 }
-.section__lede { margin-top: 0.5rem; color: var(--text-muted); }
+.section__lede { margin-top: 0.5rem; max-width: 68ch; color: var(--text-muted); }
 
 .panel {
   background: var(--card);
@@ -717,17 +717,44 @@ a.fact:active { transform: scale(0.98); }
   gap: 0.75rem;
   padding: 1.5rem;
 }
-/* Placeholder cards: a dashed outline so an empty package can never pass for a real one. */
-.package--todo {
-  border-style: dashed;
-  border-color: var(--accent);
-  box-shadow: none;
-}
 .package__name { font-size: 1.25rem; font-weight: 750; }
 .package__price { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.package__per { font-size: 0.95rem; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
+.package__extra { margin-top: -0.5rem; color: var(--text-muted); font-size: 0.9rem; }
 .package__for { color: var(--text-muted); }
 .package__list { margin: 0; padding-left: 1.1rem; color: var(--text-muted); display: grid; gap: 0.35rem; }
-.todo-note { color: var(--accent-ink); font-family: var(--font-mono); font-size: 0.8rem; }
+.package__note { padding-top: 0.75rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.92rem; }
+/* Buttons sit on one line across a row of cards, whatever each card holds. */
+.package > .btn { margin-top: auto; align-self: flex-start; }
+.package--care .package__list { margin-bottom: 0.25rem; }
+
+/* Add-ons: a name and a price per row, the price right-aligned. */
+.subhead { margin-top: 2rem; font-size: 1.1rem; font-weight: 700; }
+.subhead__note { margin-top: 0.4rem; max-width: 70ch; color: var(--text-muted); }
+.subhead + .price-list,
+.subhead__note + .price-list { margin-top: 1rem; }
+.price-list { list-style: none; margin: 0; padding: 0.25rem clamp(1rem, 3vw, 1.5rem); }
+.price-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.price-list li:last-child { border-bottom: 0; }
+.price-list__price { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fine-print { margin-top: 1rem; max-width: 70ch; color: var(--text-muted); font-size: 0.9rem; }
+
+.terms { margin: 0; padding: 0.25rem clamp(1rem, 3vw, 1.75rem); }
+.terms > div { display: grid; gap: 0.25rem 1.5rem; padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+.terms > div:last-child { border-bottom: 0; }
+@media (min-width: 720px) {
+  .terms > div { grid-template-columns: 11rem minmax(0, 1fr); }
+}
+.terms dt { font-weight: 700; }
+.terms dd { margin: 0; max-width: 60ch; color: var(--text-muted); }
+.cta-panel + .cta-panel { margin-top: 1rem; }
 
 .areas {
   display: grid;
@@ -758,7 +785,7 @@ a.fact:active { transform: scale(0.98); }
   padding: clamp(1.25rem, 3vw, 1.75rem);
 }
 .cta-panel__title { font-size: 1.2rem; font-weight: 700; }
-.cta-panel__sub { margin-top: 0.25rem; color: var(--text-muted); }
+.cta-panel__sub { margin-top: 0.25rem; max-width: 60ch; color: var(--text-muted); }
 
 /* ============ CONTACT ============ */
 .faq { padding: clamp(1rem, 3vw, 1.75rem); }
