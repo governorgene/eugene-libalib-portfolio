@@ -8,7 +8,7 @@
 - [x] Owner's request: "also add elevenlabs on my tools". ElevenLabs is now a tag on the Services Social media & content card, and Contact FAQ 02 ("Which tools do you work in?") is up to date: React and AI Studio, plus "For social media and video: Canva, CapCut, Photoshop and ElevenLabs." FAQ 01 ("What do you build?") had the same gap the intros had, so it now names AI Studio and the social media work too.
 - [x] CV: "Microsoft 365 Suite" is now "Microsoft 365 & ElevenLabs". Adding ElevenLabs to the Photoshop, Canva and CapCut line wrapped it onto a second line (no room on the page), while this one fits on one line (167px of a 219px column) and leaves the page height unchanged. Export 1 page, font gate PASS, ElevenLabs in the extracted text; `assets/Eugene_Libalib_CV.pdf` copied, SHA256 `2940dfce67394ec4f2f747ffe23a5178a39c2672c21e58e569e1c08e4727863f` on both.
 - [x] Gate: Home, Services and Contact WARN only, Impeccable's eyebrow notes already there (Home also its nested-card note); light copies PASS; Contact PASS after the FAQ 01 change. Read Home's 1440 and 375px top slices. Pressed: FAQ 02 opens at 375 and 1440px with ElevenLabs in it, no sideways scroll.
-- [ ] Owner's call: push `main` (a deploy).
+- [x] ~~Owner's call: push `main` (a deploy).~~ Resolved 2026-12-10: pushed at the owner's "Yes, push it" (`2a92d0a..3e0a16a`). Pages build `built` at `3e0a16a78e94d0c0f1138ed8a122f9c278398ce9`. Live Home, Services and Contact HTTP 200; live Home has the new heading and no "Hi, I'm Eugene"; live Services has the ElevenLabs tag; live Contact has both updated answers; the live CV PDF has SHA256 `2940dfce67394ec4…`, the same as the export. Gate on live Home and Contact PASS.
 
 ## 2026-12-10 · Social media and AI Studio in the Home intro
 
