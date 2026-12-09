@@ -1,18 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Phone status bar and browser chrome colour: the nav bar's rendered colour, measured at 360px. -->
-  <meta name="theme-color" content="#020202" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script>
+    /* Before the first paint: mark JS as on, and apply a theme the visitor saved. The site opens dark. */
+    document.documentElement.classList.add('js');
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#080b11" />
   <title>Eugene Libalib | AI Implementor &amp; GoHighLevel Specialist</title>
   <meta name="description" content="Eugene Libalib, AI Implementor and CRM &amp; marketing technology specialist. GoHighLevel, marketing automation, AI voice agents, web development, Claude AI integration, and network operations." />
+  <link rel="canonical" href="https://governorgene.github.io/eugene-libalib-portfolio/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://governorgene.github.io/eugene-libalib-portfolio/" />
   <meta property="og:title" content="Eugene Libalib | AI Implementor &amp; GoHighLevel Specialist" />
-  <meta property="og:description" content="AI Implementor and CRM marketing automation specialist: GoHighLevel builds, AI voice agents, AI-powered workflows, custom landing pages, and network operations. Based in Quezon Province, PH." />
+  <meta property="og:description" content="Eugene Libalib, AI Implementor and CRM &amp; marketing technology specialist. GoHighLevel, marketing automation, AI voice agents, web development, Claude AI integration, and network operations." />
   <meta property="og:image" content="https://governorgene.github.io/eugene-libalib-portfolio/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -20,7 +25,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Eugene Libalib | AI Implementor &amp; GoHighLevel Specialist" />
-  <meta name="twitter:description" content="AI Implementor and CRM marketing automation specialist: GoHighLevel builds, AI voice agents, AI-powered workflows, custom landing pages, and network operations. Based in Quezon Province, PH." />
+  <meta name="twitter:description" content="Eugene Libalib, AI Implementor and CRM &amp; marketing technology specialist. GoHighLevel, marketing automation, AI voice agents, web development, Claude AI integration, and network operations." />
   <meta name="twitter:image" content="https://governorgene.github.io/eugene-libalib-portfolio/assets/og-image.jpg" />
 
   <!-- PNG only: an SVG favicon would win in Chrome and smear at 16px. The 16px file is hand-drawn on the pixel grid. -->
@@ -29,550 +34,123 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <header class="nav">
-    <a href="#top" class="nav__brand" aria-label="Home">
-      <img src="assets/ecl-glyph.svg" alt="" class="nav__mark" aria-hidden="true" />    </a>
-    <div class="nav__counter" aria-hidden="true">
-      <span id="nav-counter">01</span> / 05
+<body data-page="home">
+  <!-- Rail layout (2026-12-09). The rail, top bar, tab bar and icon set repeat on all five pages:
+       change one, change them all. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-cases" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-career" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></symbol>
+  <symbol id="i-services" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></symbol>
+  <symbol id="i-contact" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4V16A1.5 1.5 0 0 1 4 14.5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19v4.81h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 0 0-2.13 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.73 1.46 1.38 2.13a5.86 5.86 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.13-1.38 5.86 5.86 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.13A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.14V9.4a6.84 6.84 0 0 0-1-.06A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.43a8.16 8.16 0 0 0 4.77 1.52V6.5a4.85 4.85 0 0 1-1.84-.27z"/></symbol>
+</svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+  <aside class="rail" aria-label="Profile">
+    <div class="profile">
+      <div class="profile__photo"><img src="assets/portrait.jpg" alt="" width="132" height="132" /></div>
+      <p class="profile__name">Eugene Libalib</p>
+      <p class="profile__role">AI Implementor</p>
+      <div class="socials">
+          <a class="social" href="https://www.linkedin.com/in/genelibalib" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a>
+          <a class="social" href="https://www.facebook.com/eugene.libalib/" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg></a>
+          <a class="social" href="https://www.instagram.com/gobernador.general/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg></a>
+          <a class="social" href="https://www.tiktok.com/@itimnatupangnaligaw" target="_blank" rel="noopener" aria-label="TikTok (opens in a new tab)"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-tiktok"/></svg></a>
+          <a class="social" href="mailto:libeugca@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a>
+      </div>
     </div>
-    <button class="nav__menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
-      <span></span><span></span><span></span>
-    </button>
-  </header>
-
-  <!-- MENU OVERLAY -->
-  <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
-  <div class="menu" id="menu-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation">
-    <div class="menu__header">
-      <a href="#top" class="nav__brand menu__brand" data-menu-link aria-label="Home">
-        <img src="assets/ecl-glyph.svg" alt="" class="nav__mark" aria-hidden="true" />
-        <span class="nav__brand-text">ECL</span>
-      </a>
-      <button class="menu__close" id="menu-close" aria-label="Close menu">
-        <span></span><span></span>
-      </button>
-    </div>
-
-    <p class="menu__section-label">NAVIGATE <span class="slashes" aria-hidden="true">/</span> <span id="menu-counter">00</span></p>
-
-    <nav class="menu__nav" aria-label="Primary">
-      <a href="#top" class="menu__link" data-menu-link data-section="home">
-        <span class="menu__num">01</span>
-        <span class="menu__label">Home</span>
-        <span class="menu__dot" aria-hidden="true"></span>
-      </a>
-      <a href="#about" class="menu__link" data-menu-link data-section="about">
-        <span class="menu__num">02</span>
-        <span class="menu__label">About</span>
-        <span class="menu__dot" aria-hidden="true"></span>
-      </a>
-      <a href="#expertise" class="menu__link" data-menu-link data-section="expertise">
-        <span class="menu__num">03</span>
-        <span class="menu__label">Expertise</span>
-        <span class="menu__dot" aria-hidden="true"></span>
-      </a>
-      <a href="#case-studies" class="menu__link" data-menu-link data-section="cases">
-        <span class="menu__num">04</span>
-        <span class="menu__label">Case Studies</span>
-        <span class="menu__dot" aria-hidden="true"></span>
-      </a>
-      <a href="#work" class="menu__link" data-menu-link data-section="work">
-        <span class="menu__num">05</span>
-        <span class="menu__label">Experience</span>
-        <span class="menu__dot" aria-hidden="true"></span>
-      </a>
-      <a href="#contact" class="menu__link" data-menu-link data-section="contact">
-        <span class="menu__num">06</span>
-        <span class="menu__label">Contact</span>
-        <span class="menu__dot" aria-hidden="true"></span>
-      </a>
+    <nav class="rail__nav" aria-label="Primary">
+      <ul class="nav-list">
+          <li><a class="nav-link" href="index.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Home</span></a></li>
+          <li><a class="nav-link" href="case-studies.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cases"/></svg><span>Case Studies</span></a></li>
+          <li><a class="nav-link" href="experience.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-career"/></svg><span>Experience</span></a></li>
+          <li><a class="nav-link" href="services.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-services"/></svg><span>Services &amp; Pricing</span></a></li>
+          <li><a class="nav-link" href="contact.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-contact"/></svg><span>Contact</span></a></li>
+      </ul>
     </nav>
-
-    <div class="menu__connect">
-      <p class="menu__section-label">CONNECT</p>
-      <div class="menu__socials">
-        <a href="https://www.linkedin.com/in/genelibalib" target="_blank" rel="noopener" class="menu__social" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19v4.81h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
-        </a>
-        <a href="https://www.facebook.com/eugene.libalib/" target="_blank" rel="noopener" class="menu__social" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/gobernador.general/" target="_blank" rel="noopener" class="menu__social" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 0 0-2.13 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.73 1.46 1.38 2.13a5.86 5.86 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.13-1.38 5.86 5.86 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.13A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
-        </a>
-        <a href="https://www.tiktok.com/@itimnatupangnaligaw" target="_blank" rel="noopener" class="menu__social" aria-label="TikTok">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.14V9.4a6.84 6.84 0 0 0-1-.06A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.43a8.16 8.16 0 0 0 4.77 1.52V6.5a4.85 4.85 0 0 1-1.84-.27z"/></svg>
-        </a>
-        <a href="mailto:libeugca@gmail.com" class="menu__social" aria-label="Email">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
-        </a>
+    <div class="rail__foot">
+      <div class="rail__actions">
+        <button class="chip-btn theme-toggle" type="button"><svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span class="label--light">Light mode</span><span class="label--dark">Dark mode</span></button>
+        <button class="chip-btn motion-toggle" type="button"><svg class="icon icon--pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg><svg class="icon icon--play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span class="label--pause">Pause motion</span><span class="label--play">Play motion</span></button>
       </div>
+      <div class="rail__legal"><svg class="logo" viewBox="11.2 11.2 97.6 97.6" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M17.2,63 H47.2 A15,15 0 1 0 42.81,73.61"/><path d="M86.81,52.39 A15,15 0 1 0 86.81,73.61"/></g><rect class="logo__bar" x="98.8" y="29" width="8" height="62" rx="1"/></svg><p>&copy; <span data-year>2026</span> Eugene Libalib<br />All rights reserved.</p></div>
     </div>
+  </aside>
+  <div class="page-wrap">
+    <header class="topbar">
+      <a class="topbar__brand" href="index.html"><img class="topbar__photo" src="assets/portrait.jpg" alt="" width="34" height="34" /><span><span class="topbar__name">Eugene Libalib</span><span class="topbar__role">AI Implementor</span></span></a>
+      <div class="topbar__actions">
+        <button class="icon-btn motion-toggle" type="button" aria-label="Pause background motion"><svg class="icon icon--pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg><svg class="icon icon--play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light mode"><svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
+    <main id="main" class="page">
+      <header class="page__head rise">
+        <p class="eyebrow">About</p>
+        <h1 class="page__title">Hi, I'm Eugene.</h1>
+        <p class="page__lede">AI Implementor and Lead Automation Engineer &amp; Marketing Specialist, based in Quezon Province, Philippines.</p>
+        <p class="page__lede">I build CRM and marketing automation in GoHighLevel: funnels, custom HTML landing pages, workflows and AI voice agents, with A2P 10DLC, TCPA and <span class="nw">CAN-SPAM</span> compliance handled so deliverability stays clean.</p>
+      </header>
+
+      <section class="panel intro-panel rise" style="--i:1" aria-labelledby="story">
+        <div class="intro">
+          <figure class="intro__photo"><img src="assets/portrait.jpg" alt="Portrait of Eugene Libalib" width="768" height="960" /></figure>
+          <div class="intro__text">
+            <h2 class="intro__headline" id="story"><strong>I started on Dell's support lines in 2017.</strong> Now I build AI voice agents that answer the phone.</h2>
+            <p class="intro__body">At <strong>AriseCRM</strong> I run day-to-day GoHighLevel operations across client sub-accounts: funnels, websites <span class="nw">hand-written</span> in HTML, workflows, email campaigns and a <a class="text-link" href="case-studies.html#case-receptionist">bilingual Voice AI receptionist</a>. On the way here I worked as a front-end developer and a NOC engineer. My engineering now runs through a Claude Code setup of custom skills, sub-agents and scheduled routines.</p>
+            <ol class="skills" aria-label="What I work on">
+            <li><a class="skill" href="services.html#ghl"><span class="skill__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flow"/></svg></span><span class="skill__label">GoHighLevel CRM, pipelines and workflows</span><span class="skill__num">01</span></a></li>
+            <li><a class="skill" href="services.html#automation"><span class="skill__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-megaphone"/></svg></span><span class="skill__label">SMS and email campaigns, kept compliant</span><span class="skill__num">02</span></a></li>
+            <li><a class="skill" href="services.html#web"><span class="skill__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"/></svg></span><span class="skill__label">Custom HTML websites and landing pages</span><span class="skill__num">03</span></a></li>
+            <li><a class="skill" href="services.html#ai"><span class="skill__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span><span class="skill__label">AI voice agents and Claude Code</span><span class="skill__num">04</span></a></li>
+            <li><a class="skill" href="services.html#support"><span class="skill__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-server"/></svg></span><span class="skill__label">Network operations and technical support</span><span class="skill__num">05</span></a></li>
+            </ol>
+            <div class="facts">
+              <div class="fact"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-badge"/></svg><span><span class="fact__title">Kaseya Certified Technician</span><span class="fact__sub"><a class="text-link" href="Kaseya%20Certified%20Technician%20in%20Autotask%20PSA.png" target="_blank" rel="noopener">Autotask PSA<span class="visually-hidden"> (opens in a new tab)</span></a></span><span class="fact__sub"><a class="text-link" href="Kaseya%20Certified%20Technician%20in%20Datto%20RMM.png" target="_blank" rel="noopener">Datto RMM<span class="visually-hidden"> (opens in a new tab)</span></a></span></span></div>
+              <div class="fact"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span><span class="fact__title">Quezon Province, Philippines</span><span class="fact__sub">GMT+8&nbsp;· Remote</span></span></div>
+              <a class="fact" href="assets/Eugene_Libalib_CV.pdf" download><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span><span class="fact__title">Download my CV</span><span class="fact__sub">PDF&nbsp;· one page</span></span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section rise" style="--i:2" aria-labelledby="explore">
+        <h2 class="visually-hidden" id="explore">Explore</h2>
+        <div class="next">
+          <a class="panel next__card" href="case-studies.html"><span><span class="next__title">Case studies</span><span class="next__sub">Four builds from live client accounts</span></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          <a class="panel next__card" href="experience.html"><span><span class="next__title">Experience</span><span class="next__sub">Five roles since 2017</span></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+    </main>
+    <footer class="page-foot"><svg class="logo" viewBox="11.2 11.2 97.6 97.6" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M17.2,63 H47.2 A15,15 0 1 0 42.81,73.61"/><path d="M86.81,52.39 A15,15 0 1 0 86.81,73.61"/></g><rect class="logo__bar" x="98.8" y="29" width="8" height="62" rx="1"/></svg><p>&copy; <span data-year>2026</span> Eugene Libalib&nbsp;· All rights reserved.</p></footer>
   </div>
-
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <p class="eyebrow">// PORTFOLIO&nbsp;&nbsp;·&nbsp; QUEZON PROVINCE, PH</p>
-      <h1 class="hero__title">HI, I'M <span class="hero__name">EUGENE LIBALIB</span></h1>
-      <p class="hero__subtitle">
-        I work as <span class="role-rotator__article">an</span>
-        <span class="role-rotator" aria-live="polite">
-          <span class="role-rotator__word">AI Implementor</span>
-        </span>
-      </p>
-      <p class="hero__pitch">
-        I architect end-to-end CRM and marketing automation for multi-client agencies: high-converting funnels, custom HTML landing pages, advanced workflows, and AI voice agents built in GoHighLevel. A2P 10DLC, TCPA, and CAN-SPAM compliance handled so your deliverability stays clean.
-      </p>
-      <div class="hero__cta">
-        <a href="#work" class="btn btn--primary">
-          <span class="btn__icon" aria-hidden="true">▸</span> SEE MY EXPERIENCE
-        </a>
-        <div class="hero__cta-links">
-          <a href="#contact" class="btn btn--link">
-            GET IN TOUCH <span class="btn__arrow" aria-hidden="true">→</span>
-          </a>
-          <a href="assets/Eugene_Libalib_CV.pdf" download class="btn btn--link">
-            DOWNLOAD CV <span class="btn__arrow btn__arrow--down" aria-hidden="true">↓</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Quick nav cards -->
-      <div class="quicknav">
-        <a href="#about" class="quicknav__card">
-          <span class="quicknav__num">01</span>
-          <span class="quicknav__divider" aria-hidden="true"></span>
-          <span class="quicknav__label">About</span>
-        </a>
-        <a href="#expertise" class="quicknav__card">
-          <span class="quicknav__num">02</span>
-          <span class="quicknav__divider" aria-hidden="true"></span>
-          <span class="quicknav__label">Expertise</span>
-        </a>
-        <a href="#case-studies" class="quicknav__card">
-          <span class="quicknav__num">03</span>
-          <span class="quicknav__divider" aria-hidden="true"></span>
-          <span class="quicknav__label">Case Studies</span>
-        </a>
-        <a href="#work" class="quicknav__card">
-          <span class="quicknav__num">04</span>
-          <span class="quicknav__divider" aria-hidden="true"></span>
-          <span class="quicknav__label">Experience</span>
-        </a>
-        <a href="#contact" class="quicknav__card">
-          <span class="quicknav__num">05</span>
-          <span class="quicknav__divider" aria-hidden="true"></span>
-          <span class="quicknav__label">Contact</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 01 / ABOUT -->
-    <section id="about" class="section" data-counter="01">
-      <header class="section__head">
-        <p class="eyebrow">01 / 05 <span class="slashes" aria-hidden="true">/////////</span></p>
-        <p class="section__kicker">* WHO I AM</p>
-        <h2 class="section__title">ABOUT</h2>
-      </header>
-      <div class="about about--split">
-        <div class="about__text">
-          <p class="about__lede">
-            AI Implementor and Lead Automation Engineer &amp; Marketing Specialist with a multi-disciplinary background in GoHighLevel administration, technical support, web development, and MSP operations. I architect end-to-end CRM and marketing automation across multi-client agency environments: high-converting funnels, custom HTML landing pages, advanced workflows, and AI voice agents built in GoHighLevel. My day-to-day engineering runs through a Claude Code setup of custom skills, sub-agents, and scheduled routines.
-          </p>
-          <p>
-            Backed by hands-on experience as a Dell Technical Support Representative, Front-End Developer, On-Call Technician, and NOC Engineer, I bring a rare blend of hardware troubleshooting, front-end development, and network operations expertise. Kaseya Certified in both Autotask PSA and Datto RMM. I bridge technical implementation with clear client communication, translating complex automations into plain-language deliverables that empower businesses to scale with confidence.
-          </p>
-          <div class="about__badges">
-            <span class="badge">GOHIGHLEVEL SPECIALIST</span>
-            <span class="badge">MARKETING AUTOMATION</span>
-            <span class="badge">FRONT-END DEVELOPER</span>
-            <span class="badge">AI INTEGRATION</span>
-            <span class="badge">NETWORK OPS &amp; SUPPORT</span>
-          </div>
-        </div>
-        <figure class="about__photo">
-          <div class="about__photo-frame">
-            <img src="assets/portrait.jpg" alt="Portrait of Eugene Libalib" loading="lazy" />
-          </div>
-          <figcaption class="about__caption">
-            <span>PHOTO</span>
-            <span class="about__caption-name">EUGENE LIBALIB</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 02 / EXPERTISE -->
-    <section id="expertise" class="section" data-counter="02">
-      <header class="section__head">
-        <p class="eyebrow">02 / 05 <span class="slashes" aria-hidden="true">/////////</span></p>
-        <p class="section__kicker">* FIVE DISCIPLINES</p>
-        <h2 class="section__title">EXPERTISE</h2>
-        <p class="section__lede">One operator, five complementary disciplines, built from a decade of hands-on work in support, dev, and automation.</p>
-      </header>
-
-      <div class="grid grid--expertise">
-        <article class="card" data-role="ghl">
-          <div class="card__head">
-            <span class="card__num">01</span>
-            <span class="card__open" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="card__title"><a class="card__link" href="#work">GoHighLevel Specialist</a></h3>
-          <p class="card__body">End-to-end CRM administration across multi-client agency sub-accounts.</p>
-          <ul class="card__skills">
-            <li>CRM administration</li>
-            <li>Sales funnel architecture</li>
-            <li>Workflow automation</li>
-            <li>A2P 10DLC &amp; TCPA</li>
-            <li>Pipeline &amp; trigger logic</li>
-          </ul>
-        </article>
-
-        <article class="card" data-role="growth">
-          <div class="card__head">
-            <span class="card__num">02</span>
-            <span class="card__open" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="card__title"><a class="card__link" href="#work">Marketing Automation</a></h3>
-          <p class="card__body">Funnels, sequences, and conversion plumbing that turn lead chaos into measurable revenue.</p>
-          <ul class="card__skills">
-            <li>High-converting funnels</li>
-            <li>Missed-call text-back</li>
-            <li>Multi-step SMS sequences</li>
-            <li>CAN-SPAM compliance</li>
-            <li>Lifecycle &amp; reactivation</li>
-          </ul>
-        </article>
-
-        <article class="card" data-role="web">
-          <div class="card__head">
-            <span class="card__num">03</span>
-            <span class="card__open" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="card__title"><a class="card__link" href="#work">Front-End Developer</a></h3>
-          <p class="card__body">Pixel-accurate, cross-browser front-end and custom landing pages, from design to live deploy.</p>
-          <ul class="card__skills">
-            <li>HTML, CSS, JavaScript</li>
-            <li>Landing page development</li>
-            <li>Responsive &amp; mobile-first</li>
-            <li>Domain &amp; DNS setup</li>
-            <li>Adobe Photoshop</li>
-          </ul>
-        </article>
-
-        <article class="card" data-role="ai">
-          <div class="card__head">
-            <span class="card__num">04</span>
-            <span class="card__open" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="card__title"><a class="card__link" href="#work">AI Integration</a></h3>
-          <p class="card__body">AI voice agents in GoHighLevel, a Claude Code engineering setup, and Node.js middleware that put intelligence inside the funnel.</p>
-          <ul class="card__skills">
-            <li>Claude Code</li>
-            <li>AI-powered call agents</li>
-            <li>Node.js middleware</li>
-            <li>Prompt engineering</li>
-            <li>Workflow + AI orchestration</li>
-          </ul>
-        </article>
-
-        <article class="card" data-role="support">
-          <div class="card__head">
-            <span class="card__num">05</span>
-            <span class="card__open" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="card__title"><a class="card__link" href="#work">Network Ops &amp; Support</a></h3>
-          <p class="card__body">NOC-grade monitoring, hardware troubleshooting, and Tier-1-through-3 escalation experience.</p>
-          <ul class="card__skills">
-            <li>24/7 network monitoring</li>
-            <li>Kaseya Autotask PSA</li>
-            <li>Datto RMM</li>
-            <li>Hardware diagnostics</li>
-            <li>SLA &amp; ticket lifecycle</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- 03 / CASE STUDIES -->
-    <section id="case-studies" class="section" data-counter="03">
-      <header class="section__head">
-        <p class="eyebrow">03 / 05 <span class="slashes" aria-hidden="true">/////////</span></p>
-        <p class="section__kicker">* PROOF OF WORK</p>
-        <h2 class="section__title">CASE STUDIES</h2>
-        <p class="section__lede">Work from live client accounts: a CRM rebuild, custom landing pages, follow-up campaigns, and an AI phone receptionist. Client names and contact data are kept private.</p>
-      </header>
-
-      <div class="case-list">
-        <article class="case" id="case-crm">
-          <!-- TODO(Gene): the walkthrough video comes back here when the new one is ready (the old Drive link was taken down on 2026-11-10; the play button markup is in git history). -->
-          <div class="case__media" aria-hidden="true">
-            <span class="case__media-label">CRM&nbsp;· PIPELINE REBUILD</span>
-            <span class="case__media-mark">CRM</span>
-            <span class="case__media-label case__media-label--end">MISSED CALL STAGE</span>
-          </div>
-          <div class="case__body">
-            <p class="case__meta">Case 01&nbsp;&nbsp;·&nbsp; CRM&nbsp;&nbsp;·&nbsp; GoHighLevel</p>
-            <h3 class="case__title">Missed Call pipeline turnaround</h3>
-            <p class="case__client">Home-services client</p>
-            <dl class="case__points">
-              <div>
-                <dt>The problem</dt>
-                <dd>78 opportunities were sitting in the "Missed Call" stage of the client's GoHighLevel pipeline, stalled instead of moving forward.</dd>
-              </div>
-              <div>
-                <dt>What I did</dt>
-                <dd>Traced why leads were getting stuck in that stage and rebuilt the automation around it.</dd>
-              </div>
-              <!-- TODO(Gene): add a "Result" row with before/after numbers for the 78 opportunities. -->
-            </dl>
-            <div class="project__tags">
-              <span class="tag">GHL / CRM</span>
-              <span class="tag">Pipelines</span>
-              <span class="tag">Workflows</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="case" id="case-landing">
-          <!-- TODO(Gene): drop a blurred screenshot in assets/ and add <img src="assets/..." alt="..." /> inside this div. -->
-          <div class="case__media" aria-hidden="true">
-            <span class="case__media-label">LANDING PAGES&nbsp;· CUSTOM HTML</span>
-            <span class="case__media-mark">&lt;/&gt;</span>
-            <span class="case__media-label case__media-label--end">BUILT IN GOHIGHLEVEL</span>
-          </div>
-          <div class="case__body">
-            <p class="case__meta">Case 02&nbsp;&nbsp;·&nbsp; Web Dev&nbsp;&nbsp;·&nbsp; GoHighLevel</p>
-            <h3 class="case__title">Custom HTML websites and landing pages</h3>
-            <p class="case__client">Agency client sub-accounts</p>
-            <dl class="case__points">
-              <div>
-                <dt>The approach</dt>
-                <dd>Instead of stock funnel templates, I hand-write the HTML, CSS and JavaScript so each page matches the client's brand, then build it into GoHighLevel so forms and workflows stay connected.</dd>
-              </div>
-              <div>
-                <dt>How it ships</dt>
-                <dd>Every page is mobile-first and goes through a pre-deploy audit for forms, performance and accessibility before it goes live. I design the graphics that ship with it in Photoshop.</dd>
-              </div>
-              <!-- TODO(Gene): add a "Result" row and a live link once a client page can be shown. -->
-            </dl>
-            <div class="project__tags">
-              <span class="tag">Web Dev</span>
-              <span class="tag">Landing Pages</span>
-              <span class="tag">HTML / CSS / JS</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="case" id="case-campaigns">
-          <!-- TODO(Gene): drop a blurred workflow or campaign-stats screenshot in assets/ and add an <img> inside this div. -->
-          <div class="case__media" aria-hidden="true">
-            <span class="case__media-label">CAMPAIGNS&nbsp;· SMS + EMAIL</span>
-            <span class="case__media-mark">A2P</span>
-            <span class="case__media-label case__media-label--end">10DLC&nbsp;· TCPA&nbsp;· CAN-SPAM</span>
-          </div>
-          <div class="case__body">
-            <p class="case__meta">Case 03&nbsp;&nbsp;·&nbsp; Growth&nbsp;&nbsp;·&nbsp; Compliance</p>
-            <h3 class="case__title">SMS and email follow-up campaigns</h3>
-            <p class="case__client">Agency client sub-accounts</p>
-            <dl class="case__points">
-              <div>
-                <dt>What I run</dt>
-                <dd>Multi-step SMS sequences, email campaigns, missed-call text-back and reactivation flows, built as GoHighLevel workflows across client sub-accounts.</dd>
-              </div>
-              <div>
-                <dt>Kept deliverable</dt>
-                <dd>I handle A2P 10DLC, TCPA and CAN-SPAM compliance end to end, so messages keep landing, and client-facing reporting shows each account what its campaigns produce.</dd>
-              </div>
-              <!-- TODO(Gene): add a "Result" row with campaign stats (reply rate, booked calls, reactivated leads). -->
-            </dl>
-            <div class="project__tags">
-              <span class="tag">Growth</span>
-              <span class="tag">SMS / Email</span>
-              <span class="tag">Compliance</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="case" id="case-receptionist">
-          <!-- TODO(Gene): drop a blurred screenshot of the agent config or call flow in assets/ and add an <img> inside this div. -->
-          <div class="case__media" aria-hidden="true">
-            <span class="case__media-label">AI RECEPTIONIST&nbsp;· VOICE AGENT</span>
-            <span class="case__media-mark">AI</span>
-            <span class="case__media-label case__media-label--end">ENGLISH + SPANISH</span>
-          </div>
-          <div class="case__body">
-            <p class="case__meta">Case 04&nbsp;&nbsp;·&nbsp; AI&nbsp;&nbsp;·&nbsp; GoHighLevel</p>
-            <h3 class="case__title">Bilingual AI phone receptionist</h3>
-            <p class="case__client">Windows and doors company</p>
-            <dl class="case__points">
-              <div>
-                <dt>The problem</dt>
-                <dd>Service bookings from the client's AI receptionist had to be keyed into Workiz, their dispatch system, by hand, and jobs booked in Workiz didn't block the AI's calendar. No one on the team could take a call in Spanish.</dd>
-              </div>
-              <div>
-                <dt>What I built</dt>
-                <dd>I took over the client's GoHighLevel Voice AI receptionist, rebuilt it, and added a Spanish-language agent it hands live calls to. Around it I built 8 post-call workflows, including the Workiz and ServiceM8 syncs, plus a Cloudflare Worker that checks the Service calendar against Workiz every 5 minutes.</dd>
-              </div>
-              <div>
-                <dt>How it works</dt>
-                <dd>The agent is built to gather every booking detail, gate code included, before it checks availability, then book the right calendar: Service for repairs, Sales for new installs. After each call, 9 extraction actions write whatever the caller gave, from contact details to a call summary, to the CRM.</dd>
-              </div>
-              <div>
-                <dt>Result</dt>
-                <dd>The rebuilt agent went live in July 2026. From July 3 to October 1 it answered 288 calls, a handful of them internal tests, and transferred 104 live to one of five departments. From July through September it booked 49 appointments directly onto the Service and Sales calendars.</dd>
-              </div>
-            </dl>
-            <div class="project__tags">
-              <span class="tag">AI</span>
-              <span class="tag">Voice Agent</span>
-              <span class="tag">Workiz / ServiceM8</span>
-              <span class="tag">Cloudflare Worker</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 04 / EXPERIENCE -->
-    <section id="work" class="section" data-counter="04">
-      <header class="section__head">
-        <p class="eyebrow">04 / 05 <span class="slashes" aria-hidden="true">/////////</span></p>
-        <p class="section__kicker">* BUILT TO SHIP</p>
-        <h2 class="section__title">SELECTED EXPERIENCE</h2>
-        <p class="section__lede">Filter by discipline.</p>
-      </header>
-
-      <div class="filters" role="tablist" aria-label="Filter experience by discipline">
-        <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-        <button class="chip" data-filter="ghl" role="tab" aria-selected="false">GHL / CRM</button>
-        <button class="chip" data-filter="growth" role="tab" aria-selected="false">Growth</button>
-        <button class="chip" data-filter="web" role="tab" aria-selected="false">Web Dev</button>
-        <button class="chip" data-filter="ai" role="tab" aria-selected="false">AI</button>
-        <button class="chip" data-filter="support" role="tab" aria-selected="false">Network Ops</button>
-      </div>
-
-      <div class="grid grid--work">
-        <article class="project" data-roles="ghl web growth ai">
-          <div class="project__thumb"><img src="assets/arisecrm.jpg" alt="ArisECRM" loading="lazy" /></div>
-          <div class="project__body">
-            <p class="project__meta">2025-Present&nbsp;&nbsp;·&nbsp; Lead Automation Engineer &amp; Marketing Specialist&nbsp;· GHL Specialist&nbsp;· Front-End Developer</p>
-            <h3 class="project__title">ArisECRM&nbsp;· MyBlueCrew&nbsp;· BHM&nbsp;· JCMR Agency</h3>
-            <p class="project__desc">Run day-to-day GHL operations across 5 active client sub-accounts: funnels, full websites built in custom HTML, private integrations, and the automations and reporting that keep every account compliant and measurable. Recent deliverables include fully custom GHL websites built from hand-written HTML, a Voice AI Receptionist for inbound call handling, multi-step automation workflows, email campaigns, and the graphics that ship with each build. Own A2P 10DLC, TCPA, and CAN-SPAM compliance plus client-facing reporting.</p>
-            <div class="project__tags">
-              <span class="tag">GHL / CRM</span>
-              <span class="tag">Web Dev</span>
-              <span class="tag">Growth</span>
-              <span class="tag">AI</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project" data-roles="support">
-          <div class="project__thumb"><img src="assets/carabao cloud solution.jpg" alt="Carabao Clouds Solutions" loading="lazy" /></div>
-          <div class="project__body">
-            <p class="project__meta">2023-2024&nbsp;&nbsp;·&nbsp; Network Operations Center (NOC) Engineer</p>
-            <h3 class="project__title">Carabao Clouds Solutions</h3>
-            <p class="project__desc">Monitored enterprise network infrastructure 24/7, proactively detecting and resolving incidents to maintain peak uptime. Triaged alerts, diagnosed connectivity and latency issues, and coordinated rapid escalations with Tier 2 and 3 teams. Managed ticket lifecycles end-to-end, documented root-cause analyses, and supported routers, switches, and firewalls. Consistently met SLA targets.</p>
-            <div class="project__tags">
-              <span class="tag">Network Ops</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project" data-roles="support">
-          <div class="project__thumb"><img src="assets/zero harware specialist.jpg" alt="Zero Hardware Specialist" loading="lazy" /></div>
-          <div class="project__body">
-            <p class="project__meta">2020-Present&nbsp;&nbsp;·&nbsp; On-Call Technician</p>
-            <h3 class="project__title">Zero&nbsp;· Hardware Specialist (Windows OS)</h3>
-            <p class="project__desc">Build and repair desktops and laptops, delivering custom rig configurations tailored to client needs, from everyday productivity setups to high-performance gaming and workstation builds. Diagnose and resolve hardware and software issues through hands-on troubleshooting, component upgrades, and full system installations.</p>
-            <div class="project__tags">
-              <span class="tag">Network Ops</span>
-              <span class="tag">Hardware</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project" data-roles="web">
-          <div class="project__thumb"><img src="assets/guavatek.jpg" alt="Guavatek Canada" loading="lazy" /></div>
-          <div class="project__body">
-            <p class="project__meta">2019-2021&nbsp;&nbsp;·&nbsp; Junior FRONT-END DEVELOPER</p>
-            <h3 class="project__title">Guavatek Canada&nbsp;· Ecommerce &amp; Campaign</h3>
-            <p class="project__desc">Built and maintained responsive front-end experiences for e-commerce stores and campaign websites using HTML, CSS, and JavaScript. Translated designs into clean, cross-browser code; configured website settings end-to-end including domain setup and DNS records. Optimized page performance, ensured mobile responsiveness, and delivered pixel-accurate builds that supported marketing launches and drove user engagement across live campaigns.</p>
-            <div class="project__tags">
-              <span class="tag">Web Dev</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project" data-roles="support">
-          <div class="project__thumb"><img src="assets/dell computers.jpg" alt="Dell Computers" loading="lazy" /></div>
-          <div class="project__body">
-            <p class="project__meta">2017-2019&nbsp;&nbsp;·&nbsp; Technical Support&nbsp;· CSR</p>
-            <h3 class="project__title">Dell Computers&nbsp;· US &amp; UK Accounts</h3>
-            <p class="project__desc">Delivered end-to-end customer support through inbound and outbound calls, resolving complex software and hardware issues with precision and empathy. Managed CRM records, documented case histories, and ensured seamless escalation handoffs. Consistently exceeded CSAT targets and maintained excellent AHT, FCR, and quality scores, turning frustrated customers into loyal advocates of the Dell brand.</p>
-            <div class="project__tags">
-              <span class="tag">Support</span>
-              <span class="tag">CRM</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 05 / CONTACT -->
-    <section id="contact" class="section section--contact" data-counter="05">
-      <header class="section__head section__head--centered">
-        <p class="eyebrow">05 / 05 <span class="slashes" aria-hidden="true">/////////</span></p>
-        <p class="section__kicker">* TRANSMISSION</p>
-        <h2 class="section__title">LET'S BUILD</h2>
-        <p class="section__lede">
-          Need a GoHighLevel build, a custom landing page, or an AI-powered automation that actually closes? Let's talk.
-        </p>
-      </header>
-
-      <div class="contact">
-        <a class="btn btn--primary" href="mailto:libeugca@gmail.com">
-          libeugca@gmail.com <span class="btn__arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="btn btn--link" href="assets/Eugene_Libalib_CV.pdf" download>
-          DOWNLOAD CV <span class="btn__arrow btn__arrow--down" aria-hidden="true">↓</span>
-        </a>
-        <div class="contact__socials">
-          <a href="https://www.linkedin.com/in/genelibalib" target="_blank" rel="noopener">LinkedIn</a>
-          <span class="dot" aria-hidden="true">·</span>
-          <span>Quezon Province, Philippines</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer__left">
-      <img src="assets/ecl-glyph.svg" alt="" class="nav__mark" aria-hidden="true" />
-    </div>
-    <p class="footer__center">© <span id="year"></span> Eugene Libalib&nbsp;· All rights reserved.</p>
-    <div class="footer__right">
-      <a href="https://www.linkedin.com/in/genelibalib" target="_blank" rel="noopener" class="footer__social" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19v4.81h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
-      </a>
-      <a href="https://www.facebook.com/eugene.libalib/" target="_blank" rel="noopener" class="footer__social" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/gobernador.general/" target="_blank" rel="noopener" class="footer__social" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 0 0-2.13 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.73 1.46 1.38 2.13a5.86 5.86 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.13-1.38 5.86 5.86 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.13A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@itimnatupangnaligaw" target="_blank" rel="noopener" class="footer__social" aria-label="TikTok">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.14V9.4a6.84 6.84 0 0 0-1-.06A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.43a8.16 8.16 0 0 0 4.77 1.52V6.5a4.85 4.85 0 0 1-1.84-.27z"/></svg>
-      </a>
-      <a href="mailto:libeugca@gmail.com" class="footer__social" aria-label="Email">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
-      </a>
-    </div>
-  </footer>
-
+  </div>
+  <nav class="tabbar" aria-label="Primary">
+    <a class="tab" href="index.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Home</span></a>
+    <a class="tab" href="case-studies.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cases"/></svg><span>Cases</span></a>
+    <a class="tab tab--fab" href="contact.html"><span class="tab__fab"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span><span>Contact</span></a>
+    <a class="tab" href="experience.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-career"/></svg><span>Career</span></a>
+    <a class="tab" href="services.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-services"/></svg><span>Services</span></a>
+  </nav>
   <script src="script.js"></script>
 </body>
 </html>

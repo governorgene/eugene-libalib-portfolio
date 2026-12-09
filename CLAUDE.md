@@ -14,7 +14,8 @@ The site is plain HTML, CSS and vanilla JS. There is no package.json and no fram
 
 | Path | What it is |
 |---|---|
-| `index.html`, `styles.css`, `script.js` | The whole site, a single page. |
+| `index.html`, `case-studies.html`, `experience.html`, `services.html`, `contact.html` | The site, five pages in the rail layout (2026-12-09 redesign). Each page repeats the same rail, phone top bar, tab bar and icon sprite: change one, change all five. `index.html` sends old single-page anchors (`#work`, `#case-studies`, `#contact`, `#expertise`) to the page that now holds them. |
+| `styles.css`, `script.js` | Shared by all five pages. The site opens in the dark theme; the rail toggle switches to light and saves it (`localStorage` `theme`). `script.js` draws the warp starfield background (written from scratch for this site) and its Pause motion button (`localStorage` `motion`). The gate cannot press the theme toggle, so check light mode on a scratch copy with `data-theme="light"` on `<html>`. |
 | `assets/` | Logo and favicon (`ECL Logo.png`), OG image (`graphtag.jpg`), portrait, project thumbnails, and `Eugene_Libalib_CV.pdf`, which both Download CV buttons link to. |
 | `CV/Eugene_Libalib_CV.html` | CV source. Anton and Poppins are embedded as base64 in `CV/fonts_embedded.css`, the portrait is `CV/portrait.png`, and the PDF sits next to the HTML. |
 | `CV/Eugene_Libalib_Cover_Letter.html` | Generic cover letter source, with its PDF next to it. The site doesn't link to it. |
