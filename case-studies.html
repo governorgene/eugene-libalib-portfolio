@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script>
+    /* Before the first paint: mark JS as on, and apply a theme the visitor saved. The site opens dark. */
+    document.documentElement.classList.add('js');
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#080b11" />
+  <title>Case Studies | Eugene Libalib</title>
+  <meta name="description" content="Work from live client accounts: a bilingual AI phone receptionist, a CRM pipeline rebuild, custom HTML landing pages and compliant SMS and email campaigns in GoHighLevel." />
+  <link rel="canonical" href="https://governorgene.github.io/eugene-libalib-portfolio/case-studies.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://governorgene.github.io/eugene-libalib-portfolio/case-studies.html" />
+  <meta property="og:title" content="Case Studies | Eugene Libalib" />
+  <meta property="og:description" content="Work from live client accounts: a bilingual AI phone receptionist, a CRM pipeline rebuild, custom HTML landing pages and compliant SMS and email campaigns in GoHighLevel." />
+  <meta property="og:image" content="https://governorgene.github.io/eugene-libalib-portfolio/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Case Studies | Eugene Libalib" />
+  <meta name="twitter:description" content="Work from live client accounts: a bilingual AI phone receptionist, a CRM pipeline rebuild, custom HTML landing pages and compliant SMS and email campaigns in GoHighLevel." />
+  <meta name="twitter:image" content="https://governorgene.github.io/eugene-libalib-portfolio/assets/og-image.jpg" />
+
+  <!-- PNG only: an SVG favicon would win in Chrome and smear at 16px. The 16px file is hand-drawn on the pixel grid. -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="cases">
+  <!-- Rail layout (2026-12-09). The rail, top bar, tab bar and icon set repeat on all five pages:
+       change one, change them all. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-cases" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-career" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></symbol>
+  <symbol id="i-services" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></symbol>
+  <symbol id="i-contact" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4V16A1.5 1.5 0 0 1 4 14.5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19v4.81h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 0 0-2.13 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.73 1.46 1.38 2.13a5.86 5.86 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.13-1.38 5.86 5.86 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.13A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.14V9.4a6.84 6.84 0 0 0-1-.06A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.43a8.16 8.16 0 0 0 4.77 1.52V6.5a4.85 4.85 0 0 1-1.84-.27z"/></symbol>
+</svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+  <aside class="rail" aria-label="Profile">
+    <div class="profile">
+      <div class="profile__photo"><img src="assets/portrait.jpg" alt="" width="132" height="132" /></div>
+      <p class="profile__name">Eugene Libalib</p>
+      <p class="profile__role">AI Implementor</p>
+      <div class="socials">
+          <a class="social" href="https://www.linkedin.com/in/genelibalib" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a>
+          <a class="social" href="https://www.facebook.com/eugene.libalib/" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg></a>
+          <a class="social" href="https://www.instagram.com/gobernador.general/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg></a>
+          <a class="social" href="https://www.tiktok.com/@itimnatupangnaligaw" target="_blank" rel="noopener" aria-label="TikTok (opens in a new tab)"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-tiktok"/></svg></a>
+          <a class="social" href="mailto:libeugca@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+    <nav class="rail__nav" aria-label="Primary">
+      <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Home</span></a></li>
+          <li><a class="nav-link" href="case-studies.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cases"/></svg><span>Case Studies</span></a></li>
+          <li><a class="nav-link" href="experience.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-career"/></svg><span>Experience</span></a></li>
+          <li><a class="nav-link" href="services.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-services"/></svg><span>Services &amp; Pricing</span></a></li>
+          <li><a class="nav-link" href="contact.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-contact"/></svg><span>Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="rail__foot">
+      <div class="rail__actions">
+        <button class="chip-btn theme-toggle" type="button"><svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span class="label--light">Light mode</span><span class="label--dark">Dark mode</span></button>
+        <button class="chip-btn motion-toggle" type="button"><svg class="icon icon--pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg><svg class="icon icon--play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span class="label--pause">Pause motion</span><span class="label--play">Play motion</span></button>
+      </div>
+      <div class="rail__legal"><svg class="logo" viewBox="11.2 11.2 97.6 97.6" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M17.2,63 H47.2 A15,15 0 1 0 42.81,73.61"/><path d="M86.81,52.39 A15,15 0 1 0 86.81,73.61"/></g><rect class="logo__bar" x="98.8" y="29" width="8" height="62" rx="1"/></svg><p>&copy; <span data-year>2026</span> Eugene Libalib<br />All rights reserved.</p></div>
+    </div>
+  </aside>
+  <div class="page-wrap">
+    <header class="topbar">
+      <a class="topbar__brand" href="index.html"><img class="topbar__photo" src="assets/portrait.jpg" alt="" width="34" height="34" /><span><span class="topbar__name">Eugene Libalib</span><span class="topbar__role">AI Implementor</span></span></a>
+      <div class="topbar__actions">
+        <button class="icon-btn motion-toggle" type="button" aria-label="Pause background motion"><svg class="icon icon--pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg><svg class="icon icon--play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light mode"><svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
+    <main id="main" class="page">
+      <header class="page__head rise">
+        <p class="eyebrow">Case Studies</p>
+        <h1 class="page__title">Work from live client accounts.</h1>
+        <p class="page__lede">An AI phone receptionist, a CRM rebuild, custom landing pages and follow-up campaigns. Client names and contact data stay private.</p>
+      </header>
+
+      <div class="case-list">
+      <article class="panel case rise" id="case-receptionist" style="--i:1">
+        <div class="case__grid">
+          <!-- TODO(Gene): drop a blurred screenshot of the agent config or call flow in assets/ and add an <img> inside the media panel. -->
+          <div class="case__media" aria-hidden="true">
+            <span class="case__media-label">AI&nbsp;receptionist&nbsp;· voice&nbsp;agent</span>
+            <span class="case__media-mark">AI</span>
+            <span class="case__media-label">English&nbsp;+&nbsp;Spanish</span>
+          </div>
+          <div class="case__body">
+            <p class="meta">Case 01&nbsp;· AI&nbsp;· GoHighLevel</p>
+            <h2 class="case__title">Bilingual AI phone receptionist</h2>
+            <p class="case__client">Windows and doors company</p>
+            <dl class="points">
+                <div><dt>The problem</dt><dd>Service bookings from the client's AI receptionist had to be keyed into Workiz, their dispatch system, by hand, and jobs booked in Workiz didn't block the AI's calendar. No one on the team could take a call in Spanish.</dd></div>
+                <div><dt>What I built</dt><dd>I took over the client's GoHighLevel Voice AI receptionist, rebuilt it, and added a Spanish-language agent it hands live calls to. Around it I built 8 post-call workflows, including the Workiz and ServiceM8 syncs, plus a Cloudflare Worker that checks the Service calendar against Workiz every 5 minutes.</dd></div>
+                <div><dt>How it works</dt><dd>The agent is built to gather every booking detail, gate code included, before it checks availability, then book the right calendar: Service for repairs, Sales for new installs. After each call, 9 extraction actions write whatever the caller gave, from contact details to a call summary, to the CRM.</dd></div>
+                <div class="is-result"><dt>Result</dt><dd>The rebuilt agent went live in July 2026. From July 3 to October 1 it answered 288 calls, a handful of them internal tests, and transferred 104 live to one of five departments. From July through September it booked 49 appointments directly onto the Service and Sales calendars.</dd></div>
+            </dl>
+            <ul class="tags"><li class="tag">AI</li><li class="tag">Voice Agent</li><li class="tag">Workiz / ServiceM8</li><li class="tag">Cloudflare Worker</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel case rise" id="case-crm" style="--i:2">
+        <div class="case__grid">
+          <!-- TODO(Gene): the walkthrough video comes back here when the new one is ready (the old Drive link was taken down on 2026-11-10; the play button markup is in git history). Also add a "Result" row with before/after numbers for the 78 opportunities. -->
+          <div class="case__media" aria-hidden="true">
+            <span class="case__media-label">CRM&nbsp;· pipeline&nbsp;rebuild</span>
+            <span class="case__media-mark">CRM</span>
+            <span class="case__media-label">Missed&nbsp;Call&nbsp;stage</span>
+          </div>
+          <div class="case__body">
+            <p class="meta">Case 02&nbsp;· CRM&nbsp;· GoHighLevel</p>
+            <h2 class="case__title">Missed Call pipeline turnaround</h2>
+            <p class="case__client">Home-services client</p>
+            <dl class="points">
+                <div><dt>The problem</dt><dd>78 opportunities were sitting in the "Missed Call" stage of the client's GoHighLevel pipeline, stalled instead of moving forward.</dd></div>
+                <div><dt>What I did</dt><dd>Traced why leads were getting stuck in that stage and rebuilt the automation around it.</dd></div>
+            </dl>
+            <ul class="tags"><li class="tag">GHL / CRM</li><li class="tag">Pipelines</li><li class="tag">Workflows</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel case rise" id="case-landing" style="--i:3">
+        <div class="case__grid">
+          <!-- TODO(Gene): drop a blurred screenshot in assets/ and add an <img> inside the media panel. Add a "Result" row and a live link once a client page can be shown. -->
+          <div class="case__media" aria-hidden="true">
+            <span class="case__media-label">Landing&nbsp;pages&nbsp;· custom&nbsp;HTML</span>
+            <span class="case__media-mark">&lt;/&gt;</span>
+            <span class="case__media-label">Built&nbsp;in&nbsp;GoHighLevel</span>
+          </div>
+          <div class="case__body">
+            <p class="meta">Case 03&nbsp;· Web Dev&nbsp;· GoHighLevel</p>
+            <h2 class="case__title">Custom HTML websites and landing pages</h2>
+            <p class="case__client">Agency client sub-accounts</p>
+            <dl class="points">
+                <div><dt>The approach</dt><dd>Instead of stock funnel templates, I <span class="nw">hand-write</span> the HTML, CSS and JavaScript so each page matches the client's brand, then build it into GoHighLevel so forms and workflows stay connected.</dd></div>
+                <div><dt>How it ships</dt><dd>Every page is mobile-first and goes through a pre-deploy audit for forms, performance and accessibility before it goes live. I design the graphics that ship with it in Photoshop.</dd></div>
+            </dl>
+            <ul class="tags"><li class="tag">Web Dev</li><li class="tag">Landing Pages</li><li class="tag">HTML / CSS / JS</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel case rise" id="case-campaigns" style="--i:4">
+        <div class="case__grid">
+          <!-- TODO(Gene): drop a blurred workflow or campaign-stats screenshot in assets/ and add an <img> inside the media panel. Add a "Result" row with campaign stats (reply rate, booked calls, reactivated leads). -->
+          <div class="case__media" aria-hidden="true">
+            <span class="case__media-label">Campaigns&nbsp;· SMS&nbsp;+&nbsp;email</span>
+            <span class="case__media-mark">A2P</span>
+            <span class="case__media-label">10DLC&nbsp;· TCPA&nbsp;· <span class="nw">CAN-SPAM</span></span>
+          </div>
+          <div class="case__body">
+            <p class="meta">Case 04&nbsp;· Growth&nbsp;· Compliance</p>
+            <h2 class="case__title">SMS and email follow-up campaigns</h2>
+            <p class="case__client">Agency client sub-accounts</p>
+            <dl class="points">
+                <div><dt>What I run</dt><dd>Multi-step SMS sequences, email campaigns, missed-call text-back and reactivation flows, built as GoHighLevel workflows across client sub-accounts.</dd></div>
+                <div><dt>Kept deliverable</dt><dd>I handle A2P 10DLC, TCPA and <span class="nw">CAN-SPAM</span> compliance end to end, so messages keep landing, and client-facing reporting shows each account what its campaigns produce.</dd></div>
+            </dl>
+            <ul class="tags"><li class="tag">Growth</li><li class="tag">SMS / Email</li><li class="tag">Compliance</li></ul>
+          </div>
+        </div>
+      </article>
+      </div>
+    </main>
+    <footer class="page-foot"><svg class="logo" viewBox="11.2 11.2 97.6 97.6" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M17.2,63 H47.2 A15,15 0 1 0 42.81,73.61"/><path d="M86.81,52.39 A15,15 0 1 0 86.81,73.61"/></g><rect class="logo__bar" x="98.8" y="29" width="8" height="62" rx="1"/></svg><p>&copy; <span data-year>2026</span> Eugene Libalib&nbsp;· All rights reserved.</p></footer>
+  </div>
+  </div>
+  <nav class="tabbar" aria-label="Primary">
+    <a class="tab" href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Home</span></a>
+    <a class="tab" href="case-studies.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cases"/></svg><span>Cases</span></a>
+    <a class="tab tab--fab" href="contact.html"><span class="tab__fab"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span><span>Contact</span></a>
+    <a class="tab" href="experience.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-career"/></svg><span>Career</span></a>
+    <a class="tab" href="services.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-services"/></svg><span>Services</span></a>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>

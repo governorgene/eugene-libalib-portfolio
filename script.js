@@ -1,383 +1,337 @@
+// ECL portfolio, rail layout (redesign 2026-12-09). Plain JS, no build step.
+// Every page loads this file. Each block checks for its own elements and stands down without them.
+
+// ===== Old single-page anchors =====
+// Links shared before the redesign point at sections of one long page (index.html#work and so
+// on). Send them to the page that now holds that section.
+(function redirectOldAnchors() {
+  if (document.body.dataset.page !== 'home') return;
+  const moved = {
+    '#case-studies': 'case-studies.html',
+    '#case-crm': 'case-studies.html#case-crm',
+    '#case-landing': 'case-studies.html#case-landing',
+    '#case-campaigns': 'case-studies.html#case-campaigns',
+    '#case-receptionist': 'case-studies.html#case-receptionist',
+    '#work': 'experience.html',
+    '#expertise': 'services.html#work-areas',
+    '#contact': 'contact.html',
+  };
+  const follow = () => {
+    const to = moved[location.hash];
+    if (to) location.replace(to);
+  };
+  follow();
+  window.addEventListener('hashchange', follow); // an old link followed from this same page
+})();
+
 // ===== Footer year =====
-document.getElementById('year').textContent = new Date().getFullYear();
+document.querySelectorAll('[data-year]').forEach((el) => {
+  el.textContent = new Date().getFullYear();
+});
 
 // ===== Touch press states =====
-// iOS Safari has long applied :active on touch only when a touchstart listener exists.
-// An empty passive listener is enough, and a passive one never holds up scrolling.
+// iOS Safari applies :active on touch only when a touchstart listener exists. A passive one is
+// enough and never holds up scrolling.
 document.addEventListener('touchstart', () => {}, { passive: true });
 
-// ===== Hero role rotator =====
-// Each role carries its own article ("an AI Implementor"), swapped while the word is hidden.
-// It runs through the roles once and stops back on the first, so a screen reader hears each
-// role once instead of a new one every 2.2 s for as long as the page is open.
-(function initRoleRotator() {
-  const roles = [
-    ['an', 'AI Implementor'],
-    ['a', 'GoHighLevel Specialist'],
-    ['a', 'Marketing Automation Architect'],
-    ['a', 'Web Developer'],
-    ['a', 'Network Operations Engineer'],
-  ];
-  const el = document.querySelector('.role-rotator__word');
-  const article = document.querySelector('.role-rotator__article');
-  if (!el) return;
+// ===== Saved settings =====
+const store = {
+  get(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* private mode: the choice lasts this page only */ }
+  },
+};
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0;
-  const show = () => {
-    const [a, role] = roles[i];
-    el.textContent = role;
-    if (article) article.textContent = a;
+// ===== Theme toggle =====
+// The page opens dark. The head script has already applied a saved choice before the first paint;
+// this keeps the toggles' names and the browser colour in step with it.
+(function initThemeToggle() {
+  const root = document.documentElement;
+  const toggles = document.querySelectorAll('.theme-toggle');
+  const meta = document.querySelector('meta[name="theme-color"]');
+
+  const sync = () => {
+    const light = root.dataset.theme === 'light';
+    toggles.forEach((t) => {
+      if (t.classList.contains('icon-btn')) {
+        t.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+      }
+    });
+    if (meta) meta.setAttribute('content', light ? '#f1f0ec' : '#080b11');
   };
 
-  const timer = setInterval(() => {
-    i = (i + 1) % roles.length;
-    if (i === 0) clearInterval(timer);
-    if (reduced) {
-      show();
-      return;
-    }
-    el.classList.add('is-leaving');
-    setTimeout(() => {
-      show();
-      el.classList.remove('is-leaving');
-      el.classList.add('is-entering');
-      requestAnimationFrame(() => el.classList.remove('is-entering'));
-    }, 250);
-  }, 2200);
+  toggles.forEach((t) => {
+    t.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      store.set('theme', next);
+      sync();
+      document.dispatchEvent(new CustomEvent('themechange'));
+    });
+  });
+  sync();
 })();
 
-// ===== Project filter =====
-(function initProjectFilter() {
-  const chips = document.querySelectorAll('.chip');
-  const projects = document.querySelectorAll('.project');
-  if (!chips.length) return;
+// ===== Experience filter =====
+(function initRoleFilter() {
+  const buttons = document.querySelectorAll('.filter');
+  const roles = document.querySelectorAll('.role');
+  const status = document.querySelector('.filter-status');
+  if (!buttons.length || !roles.length) return;
 
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const filter = chip.dataset.filter;
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
 
-      chips.forEach((c) => {
-        const active = c === chip;
-        c.classList.toggle('is-active', active);
-        c.setAttribute('aria-selected', String(active));
+      let shown = 0;
+      roles.forEach((role) => {
+        const match = filter === 'all' || (role.dataset.roles || '').split(/\s+/).includes(filter);
+        role.hidden = !match;
+        if (match) shown += 1;
       });
-
-      projects.forEach((p) => {
-        const roles = (p.dataset.roles || '').split(/\s+/);
-        const show = filter === 'all' || roles.includes(filter);
-        p.classList.toggle('is-hidden', !show);
-      });
+      if (status) {
+        status.textContent = filter === 'all'
+          ? `Showing all ${roles.length} roles.`
+          : `Showing ${shown} of ${roles.length} roles: ${btn.textContent.trim()}.`;
+      }
     });
   });
 })();
 
-// ===== Scroll reveal =====
-(function initScrollReveal() {
-  const targets = document.querySelectorAll('.card, .project, .case, .section__title, .about p, .badge');
-  targets.forEach((el) => el.classList.add('reveal'));
+// ===== Warp starfield =====
+// Stars fly out from a vanishing point and leave streaks, over a soft Milky Way haze and fine dust.
+// The haze and dust sit on their own canvas, drawn once per resize. The streaks are redrawn every
+// frame while motion is on. The Pause motion button freezes them on the current frame (WCAG 2.2.2:
+// anything that moves for more than 5 s needs a way to stop it), and the choice is remembered.
+// A visitor who asks the system for reduced motion gets the still frame until they press play.
+(function initStarfield() {
+  const root = document.documentElement;
+  const host = document.createElement('div');
+  host.className = 'sky';
+  host.setAttribute('aria-hidden', 'true');
+  const haze = document.createElement('canvas');
+  haze.className = 'sky__haze';
+  const warp = document.createElement('canvas');
+  warp.className = 'sky__warp';
+  host.append(haze, warp);
+  document.body.prepend(host);
 
-  if (!('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
+  const hctx = haze.getContext('2d');
+  const ctx = warp.getContext('2d');
+  if (!hctx || !ctx) return;
 
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -10% 0px' }
-  );
-
-  targets.forEach((el) => io.observe(el));
-})();
-
-// ===== Expertise card → filter Work =====
-// Each card's title is a real link to #work, which handles the scroll and the keyboard.
-// This only applies the matching filter on the way there.
-(function initExpertiseToWorkLink() {
-  document.querySelectorAll('.card[data-role] .card__link').forEach((link) => {
-    link.addEventListener('click', () => {
-      const role = link.closest('.card').dataset.role;
-      document.querySelector(`.chip[data-filter="${role}"]`)?.click();
-    });
-  });
-})();
-
-// ===== Menu drawer =====
-(function initMenu() {
-  const toggle = document.getElementById('menu-toggle');
-  const close = document.getElementById('menu-close');
-  const overlay = document.getElementById('menu-overlay');
-  const backdrop = document.getElementById('menu-backdrop');
-  if (!toggle || !overlay) return;
-
-  let lastFocused = null;
-
-  const open = () => {
-    lastFocused = document.activeElement;
-    overlay.classList.add('is-open');
-    backdrop?.classList.add('is-open');
-    overlay.setAttribute('aria-hidden', 'false');
-    toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', 'Close menu');
-    document.body.classList.add('menu-open');
-    close?.focus();
-  };
-
-  const closeMenu = () => {
-    overlay.classList.remove('is-open');
-    backdrop?.classList.remove('is-open');
-    overlay.setAttribute('aria-hidden', 'true');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open menu');
-    document.body.classList.remove('menu-open');
-    lastFocused?.focus?.();
-  };
-
-  toggle.addEventListener('click', () => {
-    if (overlay.classList.contains('is-open')) closeMenu();
-    else open();
-  });
-
-  close?.addEventListener('click', closeMenu);
-  backdrop?.addEventListener('click', closeMenu);
-
-  overlay.querySelectorAll('[data-menu-link]').forEach((link) => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeMenu();
-  });
-})();
-
-// ===== Menu active link tracker =====
-(function initMenuActiveSection() {
-  const links = document.querySelectorAll('.menu__link[data-section]');
-  const counter = document.getElementById('menu-counter');
-  if (!links.length) return;
-
-  const sectionMap = {
-    home: document.getElementById('top'),
-    about: document.getElementById('about'),
-    expertise: document.getElementById('expertise'),
-    cases: document.getElementById('case-studies'),
-    work: document.getElementById('work'),
-    contact: document.getElementById('contact'),
-  };
-
-  const setActive = (key) => {
-    let activeNum = '00';
-    links.forEach((link) => {
-      const isActive = link.dataset.section === key;
-      link.classList.toggle('is-active', isActive);
-      if (isActive) activeNum = link.querySelector('.menu__num')?.textContent || '00';
-    });
-    if (counter) counter.textContent = activeNum;
-  };
-
-  if (!('IntersectionObserver' in window)) {
-    setActive('home');
-    return;
-  }
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const target = entry.target;
-        const key = Object.keys(sectionMap).find((k) => sectionMap[k] === target);
-        if (key) setActive(key);
-      });
-    },
-    { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
-  );
-
-  Object.values(sectionMap).forEach((el) => el && io.observe(el));
-
-  // Default state before first intersect
-  setActive('home');
-})();
-
-// ===== Nav section counter =====
-(function initNavCounter() {
-  const counter = document.getElementById('nav-counter');
-  if (!counter) return;
-  const sections = document.querySelectorAll('.section[data-counter]');
-  if (!sections.length) return;
-
-  if (!('IntersectionObserver' in window)) return;
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          counter.textContent = entry.target.dataset.counter;
-        }
-      });
-    },
-    { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
-  );
-
-  sections.forEach((s) => io.observe(s));
-})();
-
-// ===== Background ripple =====
-// A faint dot grid sits on a fixed canvas behind the whole page. A click or tap on the
-// background sends a ring out through it: dots are pushed outward and light up in the accent colour as
-// the front passes, then settle back. The grid only redraws while a ripple is alive.
-// Reduced motion keeps the static grid and never ripples.
-(function initBackgroundRipple() {
-  const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  canvas.className = 'ripple-field';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.append(canvas);
-
-  const SPACING = 22;      // grid pitch, CSS px
-  const DOT = 1;           // dot radius at rest
-  const REST_ALPHA = 0.05; // above ~0.05 a dot pixel takes --text-dim below 4.5:1. 0 hides the grid
-  const TRAVEL = 1.1;      // seconds for the front to reach its full radius
-  const LIFE = 1.4;        // seconds until a ripple has faded out
-  const REACH = 180;       // px the front travels
-  const BAND = 26;         // px width of the front
-  const PUSH = 14;         // px a dot is pushed outward on the crest
-  const MAX_RIPPLES = 5;
-  const DRAG_PX = 6;       // a drag or a text selection is not a click
-  const CONTROLS = 'a, button, input, textarea, select, summary, label, [role="button"]';
-
-  const css = getComputedStyle(document.documentElement);
-  const rgb = (hex) => {
-    const n = parseInt(hex.trim().replace('#', ''), 16);
-    return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
-  };
-  const ink = rgb(css.getPropertyValue('--text') || '#f5f0eb');
-  const glow = rgb(css.getPropertyValue('--accent') || '#00e5ff');
-  const easeOut = (t) => 1 - (1 - t) ** 3;
+  const SPEED = 0.11;    // depth travelled per second; a star lives about 9 s
+  const TRAIL = 0.15;    // depth behind the head that the streak reaches back to
+  const NEAR = 0.035;    // a star this close has passed the viewer and starts again far away
+  const ACCENT = 0.16;   // share of streaks drawn in the accent colour
 
   let width = 0;
   let height = 0;
   let ratio = 0;
-  let ripples = [];
+  let stars = [];
+  let colour = { star: '232, 241, 255', accent: '0, 229, 255', strength: 1 };
   let frame = 0;
+  let last = 0;
 
-  function draw(now) {
-    ripples = ripples.filter((r) => now - r.start < LIFE);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const saved = store.get('motion');
+  let still = saved ? saved === 'still' : reduced.matches;
+
+  // Seeded, so the haze and dust land in the same places on every visit and every resize.
+  const seeded = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  function readColours() {
+    const css = getComputedStyle(root);
+    colour = {
+      star: css.getPropertyValue('--star').trim() || colour.star,
+      accent: css.getPropertyValue('--star-accent').trim() || colour.accent,
+      strength: Number.isFinite(parseFloat(css.getPropertyValue('--star-strength')))
+        ? parseFloat(css.getPropertyValue('--star-strength'))
+        : 1,
+    };
+  }
+
+  function spawn(star, anywhere) {
+    // Spread across a square wider than the screen, so streaks also run in from the edges.
+    star.x = (Math.random() * 2 - 1) * 1.4;
+    star.y = (Math.random() * 2 - 1) * 1.4;
+    star.z = anywhere ? NEAR + Math.random() * (1 - NEAR) : 1;
+    star.accent = Math.random() < ACCENT;
+    return star;
+  }
+
+  // The vanishing point sits in the middle of the content area: right of the rail where the
+  // rail shows, the middle of the screen on phones.
+  const rail = document.querySelector('.rail');
+  let railWidth = 0;
+  const centre = () => ({
+    x: railWidth + (width - railWidth) / 2,
+    y: height * 0.46,
+  });
+
+  function drawHaze() {
+    const rnd = seeded(23);
+    hctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    hctx.clearRect(0, 0, width, height);
+
+    // A diagonal band from the lower left to the upper right, built from soft blobs.
+    const blobs = 46;
+    for (let i = 0; i < blobs; i++) {
+      const t = i / (blobs - 1);
+      const along = -0.15 + t * 1.3;
+      const off = (rnd() - 0.5) * 0.22;
+      const x = width * (along + off * 0.5);
+      const y = height * (1.05 - along * 0.95 + off);
+      const r = Math.max(width, height) * (0.08 + rnd() * 0.14);
+      const warm = rnd() < 0.35;
+      const g = hctx.createRadialGradient(x, y, 0, x, y, r);
+      const tint = warm ? '214, 196, 170' : '150, 176, 220';
+      const a = 0.03 + rnd() * 0.045;
+      g.addColorStop(0, `rgba(${tint}, ${a})`);
+      g.addColorStop(1, `rgba(${tint}, 0)`);
+      hctx.fillStyle = g;
+      hctx.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+
+    // Dust: tiny still stars, denser along the band.
+    const count = Math.round(Math.min(1600, (width * height) / 900));
+    for (let i = 0; i < count; i++) {
+      const nearBand = rnd() < 0.6;
+      let x = rnd() * width;
+      let y = rnd() * height;
+      if (nearBand) {
+        const along = rnd() * 1.2 - 0.1;
+        const off = (rnd() + rnd() + rnd() - 1.5) * 0.12;
+        x = width * (along + off * 0.5);
+        y = height * (1.05 - along * 0.95 + off);
+      }
+      const a = 0.12 + rnd() * rnd() * 0.55;
+      hctx.fillStyle = rnd() < 0.15 ? `rgba(255, 226, 196, ${a})` : `rgba(232, 241, 255, ${a})`;
+      const size = rnd() < 0.04 ? 1.5 : 0.9;
+      hctx.fillRect(x, y, size, size);
+    }
+  }
+
+  function drawWarp() {
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
+    const { x: cx, y: cy } = centre();
+    const focal = Math.max(width, height) * 0.42;
+    ctx.lineCap = 'round';
 
-    // Resting dots go into one path. Dots the wave is touching are drawn after it, one by one.
-    const lit = [];
-    ctx.fillStyle = `rgba(${ink}, ${REST_ALPHA})`;
-    ctx.beginPath();
-    for (let y = SPACING / 2; y < height; y += SPACING) {
-      for (let x = SPACING / 2; x < width; x += SPACING) {
-        let dx = 0;
-        let dy = 0;
-        let hit = 0;
-        for (const r of ripples) {
-          const age = now - r.start;
-          const ox = x - r.x;
-          const oy = y - r.y;
-          const dist = Math.hypot(ox, oy) || 1;
-          const front = easeOut(Math.min(age / TRAVEL, 1)) * REACH;
-          const k = Math.exp(-(((dist - front) / BAND) ** 2)) * (1 - age / LIFE);
-          if (k < 0.01) continue;
-          dx += (ox / dist) * k * PUSH;
-          dy += (oy / dist) * k * PUSH;
-          hit = Math.max(hit, k);
-        }
-        if (hit) {
-          lit.push([x + dx, y + dy, Math.min(1, hit * 1.5)]);
-        } else {
-          ctx.moveTo(x + DOT, y);
-          ctx.arc(x, y, DOT, 0, Math.PI * 2);
-        }
+    for (const s of stars) {
+      const hx = cx + (s.x / s.z) * focal;
+      const hy = cy + (s.y / s.z) * focal;
+      const tz = Math.min(1, s.z + TRAIL);
+      const tx = cx + (s.x / tz) * focal;
+      const ty = cy + (s.y / tz) * focal;
+      const near = 1 - s.z;                  // 0 far away, 1 right in front
+      const alpha = Math.min(1, 0.12 + near * near * 1.15) * colour.strength;
+      if (alpha < 0.01) continue;
+      const rgb = s.accent ? colour.accent : colour.star;
+
+      const grad = ctx.createLinearGradient(tx, ty, hx, hy);
+      grad.addColorStop(0, `rgba(${rgb}, 0)`);
+      grad.addColorStop(1, `rgba(${rgb}, ${alpha * (s.accent ? 0.75 : 0.85)})`);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 0.5 + near * 1.5;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(hx, hy);
+      ctx.stroke();
+
+      // A bright head on the nearest stars.
+      if (near > 0.6) {
+        ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(hx, hy, 0.6 + near * 1.2, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
-    ctx.fill();
+  }
 
-    for (const [x, y, k] of lit) {
-      ctx.fillStyle = `rgba(${glow}, ${REST_ALPHA + k * 0.85})`;
-      ctx.beginPath();
-      ctx.arc(x, y, DOT * (1 + k * 0.8), 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // A faint ring marks the front until it stops travelling.
-    ctx.lineWidth = 1;
-    for (const r of ripples) {
-      const t = (now - r.start) / TRAVEL;
-      if (t >= 1) continue;
-      ctx.strokeStyle = `rgba(${glow}, ${0.3 * (1 - t)})`;
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, easeOut(t) * REACH, 0, Math.PI * 2);
-      ctx.stroke();
+  function step(dt) {
+    const { x: cx, y: cy } = centre();
+    const focal = Math.max(width, height) * 0.42;
+    for (const s of stars) {
+      s.z -= SPEED * dt;
+      const hx = cx + (s.x / s.z) * focal;
+      const hy = cy + (s.y / s.z) * focal;
+      if (s.z < NEAR || hx < -40 || hx > width + 40 || hy < -40 || hy > height + 40) spawn(s, false);
     }
   }
 
-  function tick() {
-    draw(performance.now() / 1000);
-    frame = ripples.length ? requestAnimationFrame(tick) : 0;
+  function tick(now) {
+    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0; // a slow frame never jumps stars
+    last = now;
+    step(dt);
+    drawWarp();
+    frame = requestAnimationFrame(tick);
   }
 
-  // The canvas is 100lvh tall, so a phone's address bar sliding away doesn't change its size.
-  // Skip the redraw when nothing changed, since some phones fire resize on every scroll.
+  function play() {
+    if (frame) return;
+    last = 0;
+    frame = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    drawWarp();
+  }
+
   function resize() {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    const w = host.clientWidth;
+    const h = host.clientHeight;
     const r = Math.min(window.devicePixelRatio || 1, 2);
-    if (w === width && h === height && r === ratio) return;
+    if (w === width && h === height && r === ratio) return; // some phones fire resize on scroll
     width = w;
     height = h;
     ratio = r;
-    canvas.width = Math.round(w * r);
-    canvas.height = Math.round(h * r);
-    ctx.setTransform(r, 0, 0, r, 0, 0);
-    draw(performance.now() / 1000);
+    railWidth = rail ? rail.offsetWidth : 0; // 0 while the rail is hidden on phones
+    for (const c of [haze, warp]) {
+      c.width = Math.round(w * r);
+      c.height = Math.round(h * r);
+    }
+    const count = Math.round(Math.min(340, Math.max(90, (w * h) / 4200)));
+    stars = Array.from({ length: count }, (_, i) => stars[i] || spawn({}, true));
+    drawHaze();
+    drawWarp();
   }
+
+  // ----- Pause motion button(s) -----
+  const toggles = document.querySelectorAll('.motion-toggle');
+  function apply() {
+    root.classList.toggle('is-still', still);
+    // The name says what a press does, so there is no aria-pressed as well: the two would contradict.
+    toggles.forEach((t) => {
+      if (t.classList.contains('icon-btn')) {
+        t.setAttribute('aria-label', still ? 'Play background motion' : 'Pause background motion');
+      }
+    });
+    // The light theme draws no starfield (--star-strength 0), so nothing runs there.
+    if (still || colour.strength === 0) stop();
+    else play();
+  }
+  toggles.forEach((t) => {
+    t.addEventListener('click', () => {
+      still = !still;
+      store.set('motion', still ? 'still' : 'moving');
+      apply();
+    });
+  });
+
+  document.addEventListener('themechange', () => {
+    readColours();
+    apply();
+  });
+
+  readColours();
   resize();
   window.addEventListener('resize', resize);
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  // Only clicks that land where the background shows: not on a control, not on an image,
-  // and not on an opaque card, panel or the nav bar.
-  const onBackground = (el) => {
-    if (!el || el.closest(CONTROLS)) return false;
-    for (let node = el; node && node !== document.body; node = node.parentElement) {
-      if (/^(img|svg|video|canvas|iframe)$/i.test(node.tagName)) return false;
-      const channels = getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
-      const alpha = !channels ? 0 : channels.length > 3 ? +channels[3] : 1;
-      if (alpha >= 0.5) return false;
-    }
-    return true;
-  };
-
-  // Pointer events rather than click: iOS Safari doesn't pass a tap on plain text or empty space
-  // up to the document as a click. A scroll ends in pointercancel, not pointerup, so it never
-  // ripples, and the keyboard never sends pointer events at all.
-  let downAt = null;
-  document.addEventListener('pointerdown', (e) => {
-    downAt = e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY } : null;
-  }, { passive: true });
-
-  document.addEventListener('pointerup', (e) => {
-    const start = downAt;
-    downAt = null;
-    if (!start || Math.hypot(e.clientX - start.x, e.clientY - start.y) > DRAG_PX) return;
-    if (document.body.classList.contains('menu-open')) return;
-    if (!window.getSelection().isCollapsed) return; // a double-click that selected a word
-    if (!onBackground(e.target)) return;
-
-    if (ripples.length >= MAX_RIPPLES) ripples.shift();
-    ripples.push({ x: e.clientX, y: e.clientY, start: performance.now() / 1000 });
-    if (!frame) frame = requestAnimationFrame(tick);
-  }, { passive: true });
+  apply();
 })();
