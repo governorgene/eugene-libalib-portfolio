@@ -2,6 +2,15 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-12-22 · Bento grid on Home and on the Services cards
+
+- [x] Owner's request: "I want my portfolio to have a bento grid style or effect." Built on branch `redesign/bento`, not committed yet. Home: the single intro panel is now a 12-column bento, one tile per idea: the story tile (8 columns), the three fact tiles stacked beside it (4), seven skill tiles (four across, then three across), two Explore tiles. No copy changed and no link target changed. Services: the seven "What I work on" cards take uneven spans from 1200px (7 + 5, 4 + 4 + 4, 5 + 7). Case Studies, Experience and Contact are untouched: they are long reading, and tiles would cut it up.
+- [x] Sizes follow the column width (container queries), because the rail takes 296px: rows per skill under 330px, tiles two across from 330px, facts three across from 560px, the full bento from 800px.
+- [x] A defect the first render showed and the numbers did not: at 1440px tile 07 was 250px beside two 339px tiles, leaving a hole at the end of the row (a specificity clash with the "odd last tile takes the full row" rule). Fixed, then measured: Home skill tiles 250, 250, 250, 250, 339, 339, 339 with the last tile's right edge at the grid's (1392 = 1392); Services cards 605, 427, 339, 339, 339, 427, 605 (1392 = 1392).
+- [x] Width sweep, Home at 320, 375, 390, 430, 600, 768, 899, 900, 1024, 1180, 1300, 1440 and 1920px and Services at 320, 375, 768, 1024, 1199, 1200, 1440 and 1920px: `scrollW` equals `vw` at every width, 0 console errors.
+- [x] Gate at 320, 375, 768, 1024, 1180, 1300 and 1440px: Home WARN and Services WARN, no FAIL, every measured check PASS. The two WARNs on each page are Impeccable's eyebrow notes, there before this change. Looked at Home at 1440px (dark and light), 1024px and 375px, and Services at 1440px. Not pressed by hand: hover and press states of the new tiles.
+- [ ] Owner's call: approve the look, then commit and merge `redesign/bento` into `main` and push (a deploy).
+
 ## 2026-12-10 · New Home heading, ElevenLabs, and the Contact answers
 
 - [x] Owner's request: remove "Hi, I'm Eugene." from Home ("it's cringe"). The name and photo already sit in the rail, so the heading now says what he does, in the plain style of the other pages' headings: "Automation that keeps leads moving." Two lines at 1440 and 375px, caret intact.
