@@ -2,6 +2,15 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-12-22 · Bento grid taken back out, previous layout restored
+
+The owner looked at the live bento grid and did not like it, and asked for the old layout back. The section below stays as the record of what was tried.
+
+- [x] `index.html` and `styles.css` restored to their exact state at `28ed0ba` (`git checkout 28ed0ba -- index.html styles.css`; the staged diff against `28ed0ba` was empty). No other file changed. `check-no-dashes.py` PASS on both, and the pre-commit hook passed.
+- [x] Committed as `74b1bab` and pushed (`429398c..74b1bab`). Pages build `built` at `74b1bab31d5830bf19bd08904da452da83ea0253`, equal to HEAD.
+- [x] Live check: `/`, `services.html` and `styles.css` return 200. The live Home has 0 `class="bento"` and 1 `intro-panel`; the live `styles.css` has SHA256 `823ef43f...66a0c7`, the same as the `28ed0ba` blob. The layout is the one gated and deployed on 2026-12-10, byte for byte, so the gate was not run again.
+- [x] The local branch `redesign/bento` is kept (never pushed) in case the idea is revisited.
+
 ## 2026-12-22 · Bento grid on Home and on the Services cards
 
 - [x] Owner's request: "I want my portfolio to have a bento grid style or effect." Built on branch `redesign/bento`, not committed yet. Home: the single intro panel is now a 12-column bento, one tile per idea: the story tile (8 columns), the three fact tiles stacked beside it (4), seven skill tiles (four across, then three across), two Explore tiles. No copy changed and no link target changed. Services: the seven "What I work on" cards take uneven spans from 1200px (7 + 5, 4 + 4 + 4, 5 + 7). Case Studies, Experience and Contact are untouched: they are long reading, and tiles would cut it up.
