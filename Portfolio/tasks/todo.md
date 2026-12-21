@@ -9,7 +9,7 @@
 - [x] A defect the first render showed and the numbers did not: at 1440px tile 07 was 250px beside two 339px tiles, leaving a hole at the end of the row (a specificity clash with the "odd last tile takes the full row" rule). Fixed, then measured: Home skill tiles 250, 250, 250, 250, 339, 339, 339 with the last tile's right edge at the grid's (1392 = 1392); Services cards 605, 427, 339, 339, 339, 427, 605 (1392 = 1392).
 - [x] Width sweep, Home at 320, 375, 390, 430, 600, 768, 899, 900, 1024, 1180, 1300, 1440 and 1920px and Services at 320, 375, 768, 1024, 1199, 1200, 1440 and 1920px: `scrollW` equals `vw` at every width, 0 console errors.
 - [x] Gate at 320, 375, 768, 1024, 1180, 1300 and 1440px: Home WARN and Services WARN, no FAIL, every measured check PASS. The two WARNs on each page are Impeccable's eyebrow notes, there before this change. Looked at Home at 1440px (dark and light), 1024px and 375px, and Services at 1440px. Not pressed by hand: hover and press states of the new tiles.
-- [ ] Owner's call: approve the look, then commit and merge `redesign/bento` into `main` and push (a deploy).
+- [x] ~~Owner's call: approve the look, then commit and merge `redesign/bento` into `main` and push (a deploy).~~ Resolved 2026-12-22: pushed at the owner's "Yes, push it" (`28ed0ba..098c257`, a fast-forward of `main` to `redesign/bento`). Pages build `built` at `098c25792717a209560a716ff9567cdf28ba308b`. Live Home, `services.html` and `styles.css` return 200, and the live Home serves the `bento` section. Gate on the live Home at 320, 375, 768, 1024 and 1440px: WARN, no FAIL, the same two eyebrow notes.
 
 ## 2026-12-10 · New Home heading, ElevenLabs, and the Contact answers
 
