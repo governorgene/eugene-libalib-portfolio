@@ -9,7 +9,7 @@ The owner looked at the live bento grid and did not like it, and asked for the o
 - [x] `index.html` and `styles.css` restored to their exact state at `28ed0ba` (`git checkout 28ed0ba -- index.html styles.css`; the staged diff against `28ed0ba` was empty). No other file changed. `check-no-dashes.py` PASS on both, and the pre-commit hook passed.
 - [x] Committed as `74b1bab` and pushed (`429398c..74b1bab`). Pages build `built` at `74b1bab31d5830bf19bd08904da452da83ea0253`, equal to HEAD.
 - [x] Live check: `/`, `services.html` and `styles.css` return 200. The live Home has 0 `class="bento"` and 1 `intro-panel`; the live `styles.css` has SHA256 `823ef43f...66a0c7`, the same as the `28ed0ba` blob. The layout is the one gated and deployed on 2026-12-10, byte for byte, so the gate was not run again.
-- [x] The local branch `redesign/bento` is kept (never pushed) in case the idea is revisited.
+- [x] ~~The local branch `redesign/bento` is kept (never pushed) in case the idea is revisited.~~ Corrected 2026-12-22: the branch was deleted at the owner's request (`git branch -d redesign/bento`, was `098c257`). It was never on origin. The bento commit `098c257` is still in `main`'s history, so the work can be recovered from there.
 
 ## 2026-12-22 · Bento grid on Home and on the Services cards
 
