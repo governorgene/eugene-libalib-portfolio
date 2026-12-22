@@ -329,6 +329,8 @@ html:not(.js) .motion-toggle { display: none !important; }
   min-width: 0;
   width: 100%;
   max-width: 1180px;
+  /* Centred in the column beside the rail: on a wide screen the spare room is shared by both sides instead of piling up on the right. */
+  margin-inline: auto;
   padding: clamp(2rem, 4vw, 3.5rem) var(--pad) 3rem;
 }
 
