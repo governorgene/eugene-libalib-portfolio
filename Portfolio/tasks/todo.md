@@ -2,6 +2,15 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-12-22 · Content column centred beside the rail on wide screens
+
+The owner sent a 1920px screenshot of Contact: the content sat against the rail and all the spare room was on the right.
+
+- [x] Cause: `.page` is capped at 1180px and was left-aligned in the column beside the rail. Fix: `margin-inline: auto` on `.page` in `styles.css`, one rule shared by all five pages. No markup or copy changed.
+- [x] Measured on Contact and Home with playwright-cli at 320, 375, 768, 899, 900, 1024, 1440, 1476, 1600, 1920 and 2560px: `scrollW == vw` at every width, 0 console errors. Left and right gaps (page padding included) are equal at every width: unchanged up to 1476px (48px each at 1440), 110px each at 1600, 270px each at 1920, 590px each at 2560. Before the fix the 1920px gaps were 48px left and about 490px right.
+- [x] Looked at the 1920px Contact render. Not done: the full gate, and Case Studies, Experience and Services were not opened one by one (same wrapper rule).
+- [x] Committed as `de067dc` and pushed at the owner's "Yes, push it" (`f670be1..de067dc`). Pages build `built` at `de067dcb9f174482d2d667527a5f311ec7f82909`, equal to HEAD. Live `/`, `contact.html` and `styles.css` return 200, and the live `styles.css` SHA256 `e6679536...9f455d15` equals the committed blob.
+
 ## 2026-12-22 · Bento grid taken back out, previous layout restored
 
 The owner looked at the live bento grid and did not like it, and asked for the old layout back. The section below stays as the record of what was tried.
