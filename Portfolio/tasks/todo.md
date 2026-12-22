@@ -15,7 +15,7 @@ The owner asked for the remaining audit items. Changed: `styles.css`, `script.js
 - [x] Not an audit item: the closed answers on Contact now print. Before, only the open one did.
 - [x] Layout at normal text size compared with the live version at 320, 375, 768, 1024, 1440 and 1920px: unchanged within 3px apart from the edits above. The longer filter label takes a second row at 768px.
 - [x] Gate at 320, 375, 768, 1024 and 1440px on the final files: PASS on Home, Experience, Services, Contact and on Experience in the light theme; Case Studies WARN for the four `TODO(Gene)` markers only. Looked at 35 of 35 dark slices. Focus, ring and print checks repeated: 0 covered controls, ring 5.09:1 light and 12.80:1 dark, print lowest 5.80:1. `check-no-dashes.py` PASS. Not checked: a real phone, Safari.
-- [ ] Owner's call: push to `main`.
+- [x] ~~Owner's call: push to `main`.~~ Resolved 2026-12-22: pushed at the owner's "Push it live" (`0a87063..8643ee0`). Pages build `built` at `8643ee079fe96b0a8b7cffb4dd2112d916c0fbf5`, equal to HEAD. All five pages, `styles.css`, `script.js` and the ten images in `assets/roles/` return 200 and match the committed files byte for byte (`styles.css` SHA256 `abfc500b...e7193884`). On the live site: gate PASS on Home, Experience and Contact; every Experience filter pressed (GHL / CRM shows Arise Ops and Dell; Network Ops & Support shows Carabao Clouds, Zero and Dell); all five thumbnails load the 480px WebP at 1440px; certificate links 25.6px tall; starfield 29 drawings a second and 0 while paused.
 
 ## 2026-12-22 · Audit, then keyboard focus, focus ring and print fixed
 
