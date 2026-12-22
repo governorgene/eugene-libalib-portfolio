@@ -2,6 +2,18 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-12-22 · Audit, then keyboard focus, focus ring and print fixed
+
+A technical audit of all five pages (Impeccable plus the gate) scored 15/20 with no blocking issue. The owner asked for its two P1 issues and the print problem to be fixed. All three are in `styles.css`; no markup or copy changed.
+
+- [x] Keyboard focus no longer lands under the phone tab bar: `scroll-padding-bottom` below 900px (WCAG 2.4.11). Tabbed through Home, Services, Contact and Experience at 768x1024, 844x390 and 640x450: 0 covered controls. Before, at 844x390, all 7 Experience filters were 100% covered.
+- [x] Focus ring uses `--accent-ink`: 5.09:1 on the light page (was 2.11:1, 3:1 needed, WCAG 1.4.11). Dark is unchanged at 12.80:1.
+- [x] Print sets the colour tokens to dark ink on white and hides the text pools. Lowest text contrast in print, all five pages, both themes: 5.80:1 (was 1.31:1 on Home from the dark theme). The same script run on the old stylesheet reported the old faults, so the check can fail.
+- [x] Gate at 320, 375, 768, 1024 and 1440px: PASS on Home, Experience, Services, Contact and on Home in the light theme; Case Studies WARN for the four `TODO(Gene)` markers only. Impeccable detector on the changed file: 0 findings. `check-no-dashes.py` PASS.
+- [ ] Owner's call: push to `main`.
+- [ ] Owner's call: the rest of the audit. Large text on phones (tab labels overlap from 175%, a Home heading word is cut at 200%), 14px certificate links, no frame cap on the starfield, 712 KB of thumbnails, the Dell role's filter tag, two lines that say more than the CV.
+- [ ] Needs from Gene: screenshots for the four case studies and a result for cases 02, 03 and 04.
+
 ## 2026-12-22 · Content column centred beside the rail on wide screens
 
 The owner sent a 1920px screenshot of Contact: the content sat against the rail and all the spare room was on the right.

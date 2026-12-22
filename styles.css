@@ -95,7 +95,7 @@ a, button, summary { touch-action: manipulation; }
 button { -webkit-user-select: none; user-select: none; font: inherit; color: inherit; }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink); /* not --accent: that is 2.1:1 on the light page, and a focus ring needs 3:1 */
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -875,7 +875,11 @@ a.fact:active { transform: scale(0.98); }
   .shell { display: block; }
   .rail { display: none; }
   /* Anchor jumps stop below the sticky top bar: its height is its padding, the 44px brand row and the border. */
-  html { scroll-padding-top: calc(max(0.6rem, env(safe-area-inset-top)) + 44px + 0.6rem + 1px); }
+  html {
+    scroll-padding-top: calc(max(0.6rem, env(safe-area-inset-top)) + 44px + 0.6rem + 1px);
+    /* Tabbing down the page stops above the fixed tab bar, not under it. The same room .page-wrap keeps for the bar at the end of the page. */
+    scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
 
   .topbar {
     position: sticky;
@@ -1003,9 +1007,41 @@ a.fact:active { transform: scale(0.98); }
   .faq__a { padding-left: 0.25rem; }
 }
 
-/* Print: drop the chrome, keep the content. */
+/* Print: drop the chrome, keep the content. Both themes print as dark ink on white paper, so the
+   colour tokens are set again here: a dark page used to print black headings on near-black panels. */
 @media print {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --card: #ffffff;
+    --card-2: #ffffff;
+    --border: rgba(11, 11, 15, 0.2);
+    --border-strong: rgba(11, 11, 15, 0.35);
+    --text: #0b0b0f;
+    --text-muted: #3d3833;
+    --text-dim: #4f4943;
+    --accent: #00707e;
+    --accent-ink: #00707e;
+    --accent-dim: transparent;
+    --dot: transparent;
+    --shadow: none;
+    --glow: none;
+  }
   .rail, .topbar, .tabbar, .sky, .skip { display: none !important; }
   .shell { display: block; }
-  body { background: #fff; color: #000; }
+  body { background: #fff; color: var(--text); }
+  .page-wrap { padding-bottom: 0; }
+  /* The pools of page colour behind the headings have no sky to hide on paper. */
+  .page__head::before,
+  .section__head::before,
+  .subhead::before,
+  .fine-print::before,
+  .filter-status::before,
+  .page-foot::before { display: none; }
+  /* Filled controls print as outlines: browsers leave out background colours by default. */
+  .btn--primary,
+  .filter[aria-pressed="true"] { background: none; border-color: var(--accent-ink); color: var(--accent-ink); }
+  .rise { animation: none; }
 }
