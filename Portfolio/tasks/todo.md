@@ -2,6 +2,21 @@
 
 ~~Single-page static portfolio showcasing five disciplines: Product Manager, UI/UX Developer, Software Engineer, Security Engineer, Growth Marketer. Local-only (file:// or VS Code Live Server). No build step, no framework.~~ Corrected 2026-10-12: the disciplines were replaced by CV-backed ones in v3, and the site is now public on GitHub Pages (built from `main`). Still a single page, no build step, no framework. `CLAUDE.md` at the repo root describes the current setup.
 
+## 2026-12-22 · The rest of the audit fixed
+
+The owner asked for the remaining audit items. Changed: `styles.css`, `script.js`, `experience.html`, `services.html`, `contact.html`, and ten new images in `assets/roles/`.
+
+- [x] Large text on phones. Measured at 320, 375 and 430px with text at 100 to 200%, all five pages: 0 cut-off texts and no overlapping tab labels. The audit had under-reported this: a stricter scan, inside the cards too, found up to 105 cut-off texts at 320px and 200% on the version before. Two words still break across lines, only at 320px and 200% ("administration" on Services, "compliance" on Contact).
+- [x] Certificate links on Home: 25.6px tall, no overlap (were 14px; WCAG 2.5.8 asks for 24px).
+- [x] Starfield capped at about 30 drawings a second in `script.js`. At 1920x1080: 144 drawings a second down to 29, main thread 18% down to 4%, and 86% down to 21% with the processor slowed 4x. Pause gives 0 drawings and resume works.
+- [x] Experience thumbnails served as WebP in two sizes through `srcset`: 26 KB for all five at 480px, 351 KB at 1200px (the JPGs are 712 KB and stay as the fallback). The browser picks the small set at 375, 800, 1440 and 1920px on a standard screen.
+- [x] Dell now shows under GHL / CRM as well, matching its CRM tag, and the last filter reads "Network Ops & Support", since it also holds support roles. Every tag and filter agree.
+- [x] Two lines brought back to what the CV says: "Consistently met SLA targets" removed from Carabao Clouds, "measurable revenue" removed from Marketing automation on Services.
+- [x] Not an audit item: the closed answers on Contact now print. Before, only the open one did.
+- [x] Layout at normal text size compared with the live version at 320, 375, 768, 1024, 1440 and 1920px: unchanged within 3px apart from the edits above. The longer filter label takes a second row at 768px.
+- [x] Gate at 320, 375, 768, 1024 and 1440px on the final files: PASS on Home, Experience, Services, Contact and on Experience in the light theme; Case Studies WARN for the four `TODO(Gene)` markers only. Looked at 35 of 35 dark slices. Focus, ring and print checks repeated: 0 covered controls, ring 5.09:1 light and 12.80:1 dark, print lowest 5.80:1. `check-no-dashes.py` PASS. Not checked: a real phone, Safari.
+- [ ] Owner's call: push to `main`.
+
 ## 2026-12-22 · Audit, then keyboard focus, focus ring and print fixed
 
 A technical audit of all five pages (Impeccable plus the gate) scored 15/20 with no blocking issue. The owner asked for its two P1 issues and the print problem to be fixed. All three are in `styles.css`; no markup or copy changed.
@@ -11,7 +26,7 @@ A technical audit of all five pages (Impeccable plus the gate) scored 15/20 with
 - [x] Print sets the colour tokens to dark ink on white and hides the text pools. Lowest text contrast in print, all five pages, both themes: 5.80:1 (was 1.31:1 on Home from the dark theme). The same script run on the old stylesheet reported the old faults, so the check can fail.
 - [x] Gate at 320, 375, 768, 1024 and 1440px: PASS on Home, Experience, Services, Contact and on Home in the light theme; Case Studies WARN for the four `TODO(Gene)` markers only. Impeccable detector on the changed file: 0 findings. `check-no-dashes.py` PASS.
 - [x] ~~Owner's call: push to `main`.~~ Resolved 2026-12-22: pushed at the owner's "Push it live" (`188a9d9..e4bdcf5`). Pages build `built` at `e4bdcf5d8dd5122a5c205915216ed2253ccf2999`, equal to HEAD. All five pages and `styles.css` return 200, and the live `styles.css` SHA256 `2d8ba445...6d69ebc` equals the committed blob. Repeated on the live site: focus ring 5.09:1 light and 12.80:1 dark, print lowest 5.80:1 on all five pages in both themes, 0 covered controls at 844x390, gate PASS on Home.
-- [ ] Owner's call: the rest of the audit. Large text on phones (tab labels overlap from 175%, a Home heading word is cut at 200%), 14px certificate links, no frame cap on the starfield, 712 KB of thumbnails, the Dell role's filter tag, two lines that say more than the CV.
+- [x] ~~Owner's call: the rest of the audit. Large text on phones (tab labels overlap from 175%, a Home heading word is cut at 200%), 14px certificate links, no frame cap on the starfield, 712 KB of thumbnails, the Dell role's filter tag, two lines that say more than the CV.~~ Resolved 2026-12-22: all fixed, see the entry above.
 - [ ] Needs from Gene: screenshots for the four case studies and a result for cases 02, 03 and 04.
 
 ## 2026-12-22 · Content column centred beside the rail on wide screens

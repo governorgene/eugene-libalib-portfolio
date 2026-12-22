@@ -56,7 +56,9 @@
   --rail-w: 296px;
   --radius: 10px;
   --radius-lg: 16px;
-  --pad: clamp(1.25rem, 4vw, 3rem);
+  /* The vw caps inside min(), here and on the panels below, do nothing at normal text size. They stop padding
+     from growing with enlarged text on a phone, where the words need the room. */
+  --pad: clamp(min(1.25rem, 6.25vw), 4vw, 3rem);
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -125,7 +127,8 @@ button { -webkit-user-select: none; user-select: none; font: inherit; color: inh
 }
 .skip:focus { top: 1rem; }
 
-.nw { white-space: nowrap; } /* CAN-SPAM, Front-End: never split at the hyphen */
+/* CAN-SPAM, Front-End: kept whole while they fit on a line, split at the hyphen only when they are wider than it. */
+.nw { display: inline-block; max-width: 100%; }
 
 .visually-hidden {
   position: absolute;
@@ -326,6 +329,7 @@ html:not(.js) .motion-toggle { display: none !important; }
 /* clip, not hidden: the heading scrim stays inside the column, and the sticky top bar still sticks. */
 .page-wrap { min-width: 0; overflow-x: clip; }
 .page {
+  overflow-wrap: break-word; /* last resort for very large text: .page-wrap clips whatever runs past the edge */
   min-width: 0;
   width: 100%;
   max-width: 1180px;
@@ -388,7 +392,8 @@ html:not(.js) .motion-toggle { display: none !important; }
   color: var(--accent-ink);
 }
 .page__title {
-  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.6rem);
+  /* The 13vw cap only bites when a visitor enlarges the text on a phone: the longest title word still fits the screen. */
+  font-size: min(clamp(2.25rem, 1.5rem + 2.6vw, 3.6rem), 13vw);
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.04;
@@ -444,8 +449,10 @@ html:not(.js) .motion-toggle { display: none !important; }
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  max-width: 100%;
+  overflow-wrap: anywhere; /* the email address wraps inside its button when text is enlarged */
   min-height: 46px;
-  padding: 0.7rem 1.2rem;
+  padding: 0.7rem min(1.2rem, 6vw);
   border-radius: var(--radius);
   border: 1px solid var(--border-strong);
   background: transparent;
@@ -473,7 +480,7 @@ html:not(.js) .motion-toggle { display: none !important; }
 }
 
 /* ============ HOME: INTRO PANEL ============ */
-.intro-panel { container-type: inline-size; padding: clamp(1.25rem, 3vw, 2rem); }
+.intro-panel { container-type: inline-size; padding: clamp(min(1.25rem, 6.25vw), 3vw, 2rem); }
 .intro__headline {
   font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
   font-weight: 700;
@@ -533,18 +540,23 @@ html:not(.js) .motion-toggle { display: none !important; }
   color: var(--text-dim);
 }
 .skill:active { background: var(--card-2); }
+/* Enlarged text on a phone: the icon sits above its label and the number steps aside. */
+@container (max-width: 10.5rem) {
+  .skill { grid-template-columns: minmax(0, 1fr); }
+  .skill__num { display: none; }
+}
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
 .fact {
   display: flex;
   align-items: flex-start;
-  gap: 0.8rem;
-  padding: 0.9rem 1rem;
+  gap: min(0.8rem, 4vw);
+  padding: 0.9rem min(1rem, 5vw);
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--card-2);
@@ -553,6 +565,7 @@ html:not(.js) .motion-toggle { display: none !important; }
 }
 a.fact:active { transform: scale(0.98); }
 .fact > .icon { color: var(--accent-ink); margin-top: 2px; }
+.fact > span { min-width: 0; }
 .fact__title,
 .fact__sub { display: block; }
 .fact__title { font-weight: 600; font-size: 0.95rem; line-height: 1.35; }
@@ -564,10 +577,13 @@ a.fact:active { transform: scale(0.98); }
   text-transform: uppercase;
   color: var(--text-dim);
 }
+/* The certificate links: each is a tap target of at least 24px, stacked without overlapping. */
+.fact__sub .text-link { display: inline-block; padding-block: 0.2rem; }
+.fact__sub + .fact__sub { margin-top: 0; }
 
 .next {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
@@ -588,13 +604,13 @@ a.fact:active { transform: scale(0.98); }
 .next__card > .icon { color: var(--accent-ink); }
 
 /* ============ CASE STUDIES ============ */
-.case-list { display: grid; gap: 1.25rem; }
+.case-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .case {
   container-type: inline-size;
   overflow: hidden;
   scroll-margin-top: 1.5rem;
 }
-.case__grid { display: grid; }
+.case__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
 @container (min-width: 720px) {
   .case__grid { grid-template-columns: 240px minmax(0, 1fr); }
   .case__media { border-right: 1px solid var(--border); border-bottom: 0; min-height: 100%; }
@@ -614,7 +630,7 @@ a.fact:active { transform: scale(0.98); }
 }
 .case__media-label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: min(0.75rem, 4vw);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted); /* --text-dim measured 3.96:1 over the dotted panel */
@@ -627,7 +643,7 @@ a.fact:active { transform: scale(0.98); }
   letter-spacing: 0.04em;
   color: var(--accent-ink);
 }
-.case__body { padding: clamp(1.25rem, 3vw, 1.75rem); }
+.case__body { padding: clamp(min(1.25rem, 6.25vw), 3vw, 1.75rem); }
 .meta {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -642,8 +658,8 @@ a.fact:active { transform: scale(0.98); }
   letter-spacing: -0.015em;
 }
 .case__client { margin-top: 0.3rem; color: var(--text-muted); font-size: 0.95rem; }
-.points { margin: 1.25rem 0 0; display: grid; gap: 1rem; }
-.points div { display: grid; gap: 0.25rem; }
+.points { margin: 1.25rem 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.points div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
 .points dt {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -672,6 +688,7 @@ a.fact:active { transform: scale(0.98); }
   background: var(--accent-dim);
   padding: 0.25rem 0.55rem;
   border-radius: 6px;
+  overflow-wrap: anywhere;
 }
 
 /* ============ EXPERIENCE ============ */
@@ -700,10 +717,10 @@ a.fact:active { transform: scale(0.98); }
 }
 .filter:active { transform: scale(0.96); }
 
-.roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.roles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .role { container-type: inline-size; overflow: hidden; }
 .role[hidden] { display: none; }
-.role__grid { display: grid; }
+.role__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
 @container (min-width: 720px) {
   .role__grid { grid-template-columns: 260px minmax(0, 1fr); }
   /* The thumbnails are 1200x630 logo cards: framed whole at the top of the column, never cropped. */
@@ -720,7 +737,7 @@ a.fact:active { transform: scale(0.98); }
   aspect-ratio: 1200 / 630;
   object-fit: cover;
 }
-.role__body { padding: clamp(1.25rem, 3vw, 1.6rem); }
+.role__body { padding: clamp(min(1.25rem, 6.25vw), 3vw, 1.6rem); }
 .role__when {
   display: inline-block;
   margin-bottom: 0.5rem;
@@ -738,21 +755,21 @@ a.fact:active { transform: scale(0.98); }
 /* ============ SERVICES ============ */
 .packages {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 1rem;
 }
 .package {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding: 1.5rem;
+  padding: min(1.5rem, 7.5vw);
 }
 .package__name { font-size: 1.25rem; font-weight: 750; }
 .package__price { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
 .package__per { font-size: 0.95rem; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
 .package__extra { margin-top: -0.5rem; color: var(--text-muted); font-size: 0.9rem; }
 .package__for { color: var(--text-muted); }
-.package__list { margin: 0; padding-left: 1.1rem; color: var(--text-muted); display: grid; gap: 0.35rem; }
+.package__list { margin: 0; padding-left: 1.1rem; color: var(--text-muted); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
 .package__note { padding-top: 0.75rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.92rem; }
 /* Buttons sit on one line across a row of cards, whatever each card holds. */
 .package > .btn { margin-top: auto; align-self: flex-start; }
@@ -773,6 +790,15 @@ a.fact:active { transform: scale(0.98); }
   border-bottom: 1px solid var(--border);
 }
 .price-list li:last-child { border-bottom: 0; }
+.price-list li > span:first-child { min-width: 0; }
+/* Enlarged text on a phone: the price drops under its name, and a card's title under its icon. */
+.price-list,
+.area { container-type: inline-size; }
+@container (max-width: 12rem) {
+  .price-list li,
+  .area__head { flex-wrap: wrap; }
+  .price-list li > span:first-child { flex-basis: 100%; }
+}
 .price-list__price { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fine-print { margin-top: 1rem; max-width: 70ch; color: var(--text-muted); font-size: 0.9rem; }
 
@@ -788,7 +814,7 @@ a.fact:active { transform: scale(0.98); }
 
 .areas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 1rem;
 }
 @media (min-width: 1200px) {
@@ -798,11 +824,11 @@ a.fact:active { transform: scale(0.98); }
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  padding: 1.4rem;
+  padding: min(1.4rem, 7vw);
   scroll-margin-top: 1.5rem;
 }
 .area__head { display: flex; align-items: center; gap: 0.8rem; }
-.area__title { font-size: 1.1rem; font-weight: 700; }
+.area__title { min-width: 0; font-size: 1.1rem; font-weight: 700; }
 .area__body { max-width: 68ch; color: var(--text-muted); }
 /* An odd last card that also starts a row of three sits alone in every layout: give it the full row. */
 .areas > .area:last-child:nth-child(odd):nth-child(3n+1) { grid-column: 1 / -1; }
@@ -814,20 +840,20 @@ a.fact:active { transform: scale(0.98); }
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
+  padding: clamp(min(1.25rem, 6.25vw), 3vw, 1.75rem);
 }
 .cta-panel__title { font-size: 1.2rem; font-weight: 700; }
 .cta-panel__sub { margin-top: 0.25rem; max-width: 60ch; color: var(--text-muted); }
 
 /* ============ CONTACT ============ */
-.faq { padding: clamp(1rem, 3vw, 1.75rem); }
+.faq { padding: clamp(min(1rem, 5vw), 3vw, 1.75rem); }
 .faq__item { border-bottom: 1px solid var(--border); }
 .faq__item:last-child { border-bottom: 0; }
 .faq__q {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1rem;
+  gap: min(1rem, 5vw);
   padding: 1rem 0.25rem;
   cursor: pointer;
   list-style: none;
@@ -847,9 +873,10 @@ a.fact:active { transform: scale(0.98); }
 
 .contact-panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   margin-top: 1.25rem;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
+  padding: clamp(min(1.25rem, 6.25vw), 3vw, 1.75rem);
 }
 .contact-panel__line { color: var(--text-muted); }
 
@@ -964,7 +991,7 @@ a.fact:active { transform: scale(0.98); }
     padding: 0.35rem 0.15rem;
     border-radius: 16px;
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: min(0.75rem, 4vw); /* five labels share one row: past 4vw, enlarged text ran into its neighbour */
     font-weight: 500;
     line-height: 1.2;
     text-decoration: none;
@@ -1044,4 +1071,7 @@ a.fact:active { transform: scale(0.98); }
   .btn--primary,
   .filter[aria-pressed="true"] { background: none; border-color: var(--accent-ink); color: var(--accent-ink); }
   .rise { animation: none; }
+  /* Closed answers on Contact print too. */
+  .faq__item::details-content { content-visibility: visible; block-size: auto; }
+  .faq__chev { display: none; }
 }

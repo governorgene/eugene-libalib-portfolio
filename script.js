@@ -127,6 +127,9 @@ const store = {
   const TRAIL = 0.15;    // depth behind the head that the streak reaches back to
   const NEAR = 0.035;    // a star this close has passed the viewer and starts again far away
   const ACCENT = 0.16;   // share of streaks drawn in the accent colour
+  // About 30 drawings a second on any screen. Without it a 144 Hz monitor drew 144, for motion that
+  // looks the same. A little under 1000 / 30, so a 60 Hz screen lands on every second frame.
+  const FRAME_MS = 31;
 
   let width = 0;
   let height = 0;
@@ -265,11 +268,12 @@ const store = {
   }
 
   function tick(now) {
+    frame = requestAnimationFrame(tick);
+    if (last && now - last < FRAME_MS) return; // too soon for the next drawing
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0; // a slow frame never jumps stars
     last = now;
     step(dt);
     drawWarp();
-    frame = requestAnimationFrame(tick);
   }
 
   function play() {
