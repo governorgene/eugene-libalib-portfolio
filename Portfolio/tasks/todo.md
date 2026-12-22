@@ -10,7 +10,7 @@ A technical audit of all five pages (Impeccable plus the gate) scored 15/20 with
 - [x] Focus ring uses `--accent-ink`: 5.09:1 on the light page (was 2.11:1, 3:1 needed, WCAG 1.4.11). Dark is unchanged at 12.80:1.
 - [x] Print sets the colour tokens to dark ink on white and hides the text pools. Lowest text contrast in print, all five pages, both themes: 5.80:1 (was 1.31:1 on Home from the dark theme). The same script run on the old stylesheet reported the old faults, so the check can fail.
 - [x] Gate at 320, 375, 768, 1024 and 1440px: PASS on Home, Experience, Services, Contact and on Home in the light theme; Case Studies WARN for the four `TODO(Gene)` markers only. Impeccable detector on the changed file: 0 findings. `check-no-dashes.py` PASS.
-- [ ] Owner's call: push to `main`.
+- [x] ~~Owner's call: push to `main`.~~ Resolved 2026-12-22: pushed at the owner's "Push it live" (`188a9d9..e4bdcf5`). Pages build `built` at `e4bdcf5d8dd5122a5c205915216ed2253ccf2999`, equal to HEAD. All five pages and `styles.css` return 200, and the live `styles.css` SHA256 `2d8ba445...6d69ebc` equals the committed blob. Repeated on the live site: focus ring 5.09:1 light and 12.80:1 dark, print lowest 5.80:1 on all five pages in both themes, 0 covered controls at 844x390, gate PASS on Home.
 - [ ] Owner's call: the rest of the audit. Large text on phones (tab labels overlap from 175%, a Home heading word is cut at 200%), 14px certificate links, no frame cap on the starfield, 712 KB of thumbnails, the Dell role's filter tag, two lines that say more than the CV.
 - [ ] Needs from Gene: screenshots for the four case studies and a result for cases 02, 03 and 04.
 
